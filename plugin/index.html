@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng theo dõi plugin công vụ — Đảng ủy phường Tân Phú</title>
+<style>
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7f1e3;color:#2b2118}
+  header{background:#7a1220;color:#fff8ec;padding:34px 20px 26px;text-align:center}
+  header h1{margin:0 0 8px;font-size:1.7rem;line-height:1.35}
+  header p{margin:0;color:#f3ddba;line-height:1.6}
+  main{max-width:1080px;margin:0 auto;padding:26px 16px 40px}
+  .note{background:#fff8ec;border:1px solid #e3cf9f;border-radius:12px;padding:16px 18px;line-height:1.65;margin-bottom:22px}
+  .wrap{overflow-x:auto;background:#fffdf7;border:1px solid #e3cf9f;border-radius:12px}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:.98rem}
+  th,td{padding:12px 14px;border-bottom:1px solid #eadfc4;text-align:left;vertical-align:top;line-height:1.5}
+  th{background:#7a1220;color:#fff8ec;font-weight:bold}
+  tr.checked{background:#fdf3d7}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:bold;white-space:nowrap}
+  .hold{background:#f6d7d7;color:#7a1220}
+  .ready{background:#d9ecd2;color:#24551e}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+  footer{text-align:center;color:#8a6d3b;padding:0 16px 34px;line-height:1.6}
+  a{color:#7a1220}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng theo dõi plugin công vụ</h1>
+  <p>Đảng ủy phường Tân Phú · bản chỉ xem · chốt số liệu 18/12/2026</p>
+</header>
+<main>
+  <div class="note">
+    Bảng này theo dõi các plugin miền công vụ (GOV) trong chỉ mục plugin dùng chung, mục 36–42 và 50.
+    Trạng thái <strong>HOLD</strong> nghĩa là chưa đủ điều kiện đưa vào vận hành chính thức — không trình bày như đã nghiệm thu.
+    Plugin kinh doanh không đưa vào bảng này.
+  </div>
+  <div class="wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Plugin</th><th>Phiên bản</th><th>Cổng kiểm bắt buộc</th><th>Trạng thái</th><th>Kiểm tra gần nhất</th></tr>
+    </thead>
+    <tbody>
+      <tr class="checked">
+        <td>36</td>
+        <td><code>tpgos-core</code><br>AI-CORE quản trị toàn phường (skill-only, chưa backend/đồng bộ)</td>
+        <td>v0.2.1</td>
+        <td>AUTH01–12, BASELINE.json, RULES-v0.2</td>
+        <td><span class="tag hold">HOLD</span><br>AUTH07–11 thiếu bản gốc QĐ1223/1224, QĐ130, QC01-MTTQ; PRODUCTION=HOLD</td>
+        <td>18/12/2026 — đọc file gốc, chạy lại validator: 12/12 test OK (chỉ kiểm cấu trúc offline)</td>
+      </tr>
+      <tr>
+        <td>37</td>
+        <td><code>tpgos-bi-thu</code><br>AI-01 Trợ lý Bí thư</td>
+        <td>v0.2.0</td>
+        <td>QC11, AUTHORITY.md, soạn ≠ duyệt</td>
+        <td><span class="tag hold">HOLD</span><br>pilot</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>38</td>
+        <td><code>tpgos-chu-tich</code><br>AI-02 Trợ lý Chủ tịch UBND</td>
+        <td>v0.2.0</td>
+        <td>QC11, phân biệt UBND / Chủ tịch / Phó Chủ tịch</td>
+        <td><span class="tag hold">HOLD</span><br>pilot</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>39</td>
+        <td><code>bxdd-full-v5-2</code><br>Ban Xây dựng Đảng FULL</td>
+        <td>V5.2</td>
+        <td>LOC01–27, LGI-01–33, 6 rõ</td>
+        <td><span class="tag ready">SẴN SÀNG</span><br>training; phân công DRAFT_ONLY</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>40</td>
+        <td><code>tham-muu-tham-dinh-phong-vhxh</code><br>Tham mưu + thẩm định Phòng Văn hóa – Xã hội</td>
+        <td>v0.1.0</td>
+        <td>EVAL cổng cứng G-NGUON / G-THAMQUYEN / G-PHAPLY / G-CHOT / G-BAOMAT</td>
+        <td><span class="tag hold">HOLD</span><br>training chưa nghiệm thu</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>41</td>
+        <td><code>vhxh-training-director-15</code><br>Training Phòng VHXH 15 vị trí</td>
+        <td>15 vị trí</td>
+        <td>START.md, roles/ đủ 15</td>
+        <td><span class="tag ready">SẴN SÀNG</span><br>training</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>42</td>
+        <td><code>he-thong-ai-toan-phuong-tan-phu</code><br>Hệ thống AI toàn phường</td>
+        <td>v0.1.0</td>
+        <td>AUTH01–12, KB-01…14</td>
+        <td><span class="tag hold">HOLD</span><br>chưa nghiệm thu</td>
+        <td>Theo chỉ mục 17/12/2026</td>
+      </tr>
+      <tr>
+        <td>50</td>
+        <td><code>the-thuc-van-ban-hd05</code><br>Thể thức văn bản Đảng theo Hướng dẫn 05-HD/VPTW 27/5/2026</td>
+        <td>v1.0.0</td>
+        <td>SOP 6 bước, tool đo trực tiếp .docx, phiếu kiểm 4 mục kèm số đo</td>
+        <td><span class="tag ready">SẴN SÀNG</span><br>ca kiểm chứng đầu 702 v04: 19/19 PASS; chưa đồng bộ PC02</td>
+        <td>Theo chỉ mục 18/12/2026</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="line-height:1.65;margin-top:20px">
+    Tổng: 8 plugin công vụ · 3 sẵn sàng (training/thể thức) · 5 HOLD.
+    PASS ở cổng kiểm chỉ đủ điều kiện trình người có thẩm quyền, không phải phê duyệt đưa vào vận hành.
+  </p>
+</main>
+<footer>
+  <a href="../">Trang chủ</a> · <a href="../ban-xay-dung-dang/">Dashboard theo dõi nhiệm vụ của Ban</a><br>
+  Đảng ủy phường Tân Phú · Thành phố Hồ Chí Minh
+</footer>
+</body>
+</html>
