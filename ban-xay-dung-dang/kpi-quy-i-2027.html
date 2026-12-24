@@ -268,16 +268,48 @@ section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);m
 <body>
 <div class="layout">
 
-<aside class="sidebar" aria-label="Mục lục">
+<aside class="sidebar" aria-label="Mục lục theo nhóm đơn vị">
   <div class="side-label">Tổng quan — hiển thị ngay</div>
   <nav id="toc">
     <button class="nav-item active" data-filter="all"><span class="dot" style="background:var(--navy)"></span>Tất cả</button>
     <button class="nav-item" data-filter="tong-quan"><span class="dot" style="background:#1d7a3a"></span>Tổng quan toàn phường</button>
     <div class="side-label" style="margin-left:8px">Phụ lục chi tiết — bấm để mở</div>
-    <button class="nav-item" data-filter="don-doc"><span class="dot" style="background:#b4232a"></span>Đơn vị cần đôn đốc<span class="cnt">436 chưa có NV</span></button>
-    <button class="nav-item" data-filter="ban-xdd"><span class="dot" style="background:#b4232a"></span>Ban Xây dựng Đảng<span class="cnt">5 đ/c</span></button>
-    <button class="nav-item" data-filter="doi-chieu"><span class="dot" style="background:#c2410c"></span>Đối chiếu số liệu</button>
+    <button class="nav-item" data-filter="btv"><span class="dot" style="background:#b4232a"></span>Danh mục Ban Thường vụ<span class="cnt">chưa lập</span></button>
+    <button class="nav-item" data-filter="nhom-01"><span class="dot" style="background:var(--red)"></span>Nhóm 01 — Lãnh đạo<span class="cnt">13 đ/c</span></button>
+    <button class="nav-item" data-filter="khoi-dang"><span class="dot" style="background:#b4232a"></span>Khối Đảng<span class="cnt">5 đv</span></button>
+    <button class="nav-sub" data-unit="u-dang-uy">Đảng ủy phường Tân Phú</button>
+    <button class="nav-sub" data-unit="u-ban-xdd">Ban Xây dựng Đảng Đảng ủy</button>
+    <button class="nav-sub" data-unit="u-vp-dang-uy">Văn phòng Đảng ủy</button>
+    <button class="nav-sub" data-unit="u-ubkt">Ủy ban Kiểm tra Đảng ủy</button>
+    <button class="nav-sub" data-unit="u-tt-chinh-tri">Trung tâm Chính trị phường</button>
+    <button class="nav-item" data-filter="khoi-hdnd"><span class="dot" style="background:#b4232a"></span>Khối HĐND<span class="cnt">3 đv</span></button>
+    <button class="nav-sub" data-unit="u-hdnd">Hội đồng nhân dân phường</button>
+    <button class="nav-sub" data-unit="u-ban-ktns">Ban Kinh tế – Ngân sách HĐND</button>
+    <button class="nav-sub" data-unit="u-ban-vhxh">Ban Văn hóa – Xã hội HĐND</button>
+    <button class="nav-item" data-filter="khoi-mttq"><span class="dot" style="background:#b4232a"></span>Khối MTTQ<span class="cnt">1 đv</span></button>
+    <button class="nav-sub" data-unit="u-mttq">Ủy ban MTTQ Việt Nam phường Tân Phú</button>
+    <button class="nav-item" data-filter="khoi-ubnd"><span class="dot" style="background:#b4232a"></span>Khối UBND phường — ① Cơ quan chuyên môn, tổ chức hành chính<span class="cnt">7 đv</span></button>
+    <button class="nav-sub" data-unit="u-ubnd">Ủy ban nhân dân phường</button>
+    <button class="nav-sub" data-unit="u-vp-hdnd-ubnd">Văn phòng HĐND và UBND</button>
+    <button class="nav-sub" data-unit="u-phong-ktht">Phòng Kinh tế, Hạ tầng và Đô thị</button>
+    <button class="nav-sub" data-unit="u-phong-vhxh">Phòng Văn hóa – Xã hội</button>
+    <button class="nav-sub" data-unit="u-tt-hanh-chinh-cong">Trung tâm Hành chính công</button>
+    <button class="nav-sub" data-unit="u-tt-cung-ung">Trung tâm cung ứng dịch vụ công</button>
+    <button class="nav-sub" data-unit="u-bqlda">Ban Quản lý dự án đầu tư xây dựng</button>
+    <button class="nav-item" data-filter="truong-hoc"><span class="dot" style="background:#b4232a"></span>Khối UBND phường — ② Trường học và đơn vị sự nghiệp công lập<span class="cnt">7 đv</span></button>
+    <button class="nav-sub" data-unit="u-th-huynh-van-chinh">Trường Tiểu học Huỳnh Văn Chính</button>
+    <button class="nav-sub" data-unit="u-th-ho-van-cuong">Trường Tiểu học Hồ Văn Cường</button>
+    <button class="nav-sub" data-unit="u-thcs-nguyen-trai">Trường THCS Nguyễn Trãi</button>
+    <button class="nav-sub" data-unit="u-thcs-hoang-dieu">Trường THCS Hoàng Diệu</button>
+    <button class="nav-sub" data-unit="u-mn-huong-duong">Trường Mầm non Hướng Dương</button>
+    <button class="nav-sub" data-unit="u-mn-phuong-hong">Trường Mầm non Phượng Hồng</button>
+    <button class="nav-sub" data-unit="u-tram-y-te">Trạm Y tế phường</button>
+    <button class="nav-item" data-filter="vu-trang"><span class="dot" style="background:#b4232a"></span>Lực lượng vũ trang / Khác<span class="cnt">2 đv</span></button>
+    <button class="nav-sub" data-unit="u-cong-an">Công an phường Tân Phú</button>
+    <button class="nav-sub" data-unit="u-ban-chqs">Ban CHQS phường Tân Phú</button>
+    <button class="nav-item" data-filter="luu-y"><span class="dot" style="background:#c2410c"></span>Lưu ý tổng hợp</button>
     <button class="nav-item" data-filter="de-xuat"><span class="dot" style="background:#0e7490"></span>Đề xuất, kiến nghị</button>
+    <button class="nav-item" data-filter="kho-khan"><span class="dot" style="background:#7c3aed"></span>Khó khăn, vướng mắc</button>
   </nav>
   <p style="margin:14px 8px;font-size:.85rem"><a href="./">← Về dashboard Ban Xây dựng Đảng</a><br><a href="kpi-quy-iv-2026.html">Dashboard KPI Quý IV/2026</a></p>
 </aside>
@@ -286,7 +318,7 @@ section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);m
 
   <div class="hero">
     <h1>Tiến độ đăng ký công việc trên Hệ thống KPI — Quý I/2027</h1>
-    <p>Phường Tân Phú · Kỳ (Chính thức) Đánh giá Quý I/2027 đang ở giai đoạn đăng ký nhiệm vụ, chưa tới khâu nộp/chốt. Trang này chỉ hiển thị <b>số tổng quan</b> toàn phường; nội dung chi tiết — đơn vị cần đôn đốc, Ban Xây dựng Đảng, đối chiếu số liệu, đề xuất — nằm ở <b>Phụ lục chi tiết</b> ở cuối trang: bấm vào từng mục mới mở ra xem. Số lấy trực tiếp trên iCPV, chỉ đọc.</p>
+    <p>Phường Tân Phú · Trang này chỉ hiển thị <b>số tổng quan</b> toàn phường và tổng hợp theo từng khối. Toàn bộ nội dung chi tiết — danh mục Ban Thường vụ, nhiệm vụ từng đồng chí Nhóm 01, từng đơn vị, lưu ý, đề xuất và khó khăn — nằm ở <b>Phụ lục chi tiết</b> ở cuối trang: bấm vào từng mục mới mở ra xem.</p>
     <div class="hero-meta">
       <span class="chip solid">📅 Số liệu cập nhật 24/12/2026 14:20</span>
       <span class="chip">65 đơn vị · 673 cán bộ</span>
@@ -295,7 +327,7 @@ section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);m
   </div>
 
   <div class="controls" role="search">
-    <label class="search">🔎 <input id="q" type="search" placeholder="Tìm đơn vị… (vd: Trạm Y tế, Kinh tế, Văn phòng)" aria-label="Tìm kiếm đơn vị"></label>
+    <label class="search">🔎 <input id="q" type="search" placeholder="Tìm đơn vị, trường, tổ… (vd: Phượng Hồng, Kinh tế, Văn phòng)" aria-label="Tìm kiếm đơn vị"></label>
     <button class="toggle" id="alertOnly" aria-pressed="false">⚠ Chỉ xem mục cần lưu ý</button>
   </div>
   <p class="result-line" id="resultLine"></p>
@@ -303,69 +335,407 @@ section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);m
   <section class="group" id="sec-tong-quan" data-group="tong-quan">
     <div class="sec-head"><h2>I. Tổng quan toàn phường</h2><span class="sec-sum">65 đơn vị · 673 cán bộ · kỳ (Chính thức) Đánh giá Quý I/2027 · Số liệu cập nhật 24/12/2026 14:20</span></div>
     <div class="kpi-grid">
-      <div class="kpi"><div class="k-label">Cán bộ đã có nhiệm vụ</div><div class="k-value">35,2<small>%</small></div><div class="k-sub">237 / 673 cán bộ theo cảnh báo iCPV 14:20 — còn <b>436</b> cán bộ chưa có nhiệm vụ trong kỳ. File xuất 12:10 đếm 230 cán bộ có nhiệm vụ, 443 chưa có — lệch cách đếm, xem mục Đối chiếu</div><div class="bar amber"><i style="width:35.2%"></i></div></div>
+      <div class="kpi"><div class="k-label">Cán bộ đã có nhiệm vụ</div><div class="k-value">35,2<small>%</small></div><div class="k-sub">237 / 673 cán bộ theo cảnh báo iCPV 14:20 — còn <b>436</b> cán bộ chưa có nhiệm vụ trong kỳ. File xuất 12:10 đếm 230 cán bộ có nhiệm vụ, 443 chưa có — lệch cách đếm, xem mục Lưu ý</div><div class="bar amber"><i style="width:35.2%"></i></div></div>
       <div class="kpi"><div class="k-label">Chưa có nhiệm vụ trong kỳ</div><div class="k-value">436</div><div class="k-sub">Cảnh báo iCPV 14:20 — giảm <b>2</b> so với 438 lúc 12:10 cùng ngày. Tập trung ở Trạm Y tế, các tổ chuyên môn trường học, Phòng KTHTĐT, Văn phòng HĐND-UBND, Phòng VHXH</div></div>
-      <div class="kpi"><div class="k-label">Tổng số nhiệm vụ đã đăng ký</div><div class="k-value">2.554</div><div class="k-sub">Theo file xuất iCPV 12:10: Đang thực hiện <b>2.378</b> · Chờ lãnh đạo duyệt <b>96</b> · Chưa xác nhận <b>69</b> · Đã đánh giá <b>6</b> · Chờ đánh giá <b>4</b> · Bị từ chối <b>1</b></div></div>
+      <div class="kpi"><div class="k-label">Tổng số nhiệm vụ toàn phường</div><div class="k-value">2.554</div><div class="k-sub">Theo file xuất iCPV 12:10: Đang thực hiện <b>2.378</b> · Chờ lãnh đạo duyệt <b>96</b> · Chưa xác nhận <b>69</b> · Đã đánh giá <b>6</b> · Chờ đánh giá <b>4</b> · Bị từ chối <b>1</b></div></div>
       <div class="kpi"><div class="k-label">Nhiệm vụ theo trang Báo cáo sử dụng phần mềm</div><div class="k-value">2.416</div><div class="k-sub">Số 14:20: giao xuống <b>801</b> + tự đăng ký đã được duyệt <b>1.615</b>; phê duyệt lãnh đạo <b>1.266</b>, phê duyệt tự động <b>349</b> — khác định nghĩa với 2.554 dòng file xuất, không so trực tiếp</div></div>
       <div class="kpi"><div class="k-label">Xếp loại Quý I/2027</div><div class="k-value">0 <small>/ 673 — chưa chốt</small></div><div class="k-sub">Đầu kỳ, chưa tới khâu nộp/chốt: 673 chưa nộp, quá hạn <b>0</b>. Điểm KPI trung bình Quý IV/2026: <b>93,66/100</b></div><div class="bar amber"><i style="width:0%"></i></div></div>
       <div class="kpi"><div class="k-label">Cảnh báo quản lý</div><div class="k-value">5 <small>CBQL chưa duyệt</small></div><div class="k-sub"><b>5</b> CBQL còn nhiệm vụ chưa duyệt · <b>3</b> CBQL còn nhiệm vụ chưa đánh giá · <b>0</b> cán bộ có nhiệm vụ đang quá hạn (cảnh báo iCPV 14:20)</div></div>
     </div>
     <div class="panel" style="margin-top:14px">
-      <h3>Tổng hợp theo mục — bấm vào từng mục để mở chi tiết ở Phụ lục</h3>
+      <h3>Tổng hợp theo khối — bấm vào từng khối để mở chi tiết ở Phụ lục</h3>
       <div class="block-rows">
-        <button class="block-row" data-goto="don-doc"><span class="b-name">Đơn vị cần đôn đốc đăng ký</span><span class="b-flag amber">436 chưa có NV</span><span class="b-nums">Trạm Y tế 29/29</span></button>
-        <button class="block-row" data-goto="ban-xdd"><span class="b-name">Ban Xây dựng Đảng</span><span class="b-flag green">5/5 có NV</span><span class="b-nums">5 đ/c · 5 NV</span></button>
-        <button class="block-row" data-goto="doi-chieu"><span class="b-name">Đối chiếu số liệu</span><span class="b-flag amber">Lệch cách đếm</span><span class="b-nums">436 / 438 / 443</span></button>
-        <button class="block-row" data-goto="de-xuat"><span class="b-name">Đề xuất, kiến nghị</span><span class="b-nums">3 kiến nghị</span></button>
+        <button class="block-row" data-goto="btv"><span class="b-name">Danh mục Ban Thường vụ</span><span class="b-flag amber">Chưa lập kỳ Q1</span><span class="b-nums">Chờ tổng hợp</span></button>
+        <button class="block-row" data-goto="nhom-01"><span class="b-name">Nhóm 01 — Lãnh đạo (13 đ/c)</span><span class="b-flag green">Đã có NV</span><span class="b-nums">Mỗi đ/c 1 NV</span></button>
+        <button class="block-row" data-goto="khoi-dang"><span class="b-name">Khối Đảng</span><span class="b-flag green">Đã đủ</span><span class="b-nums">20/20 có NV · 23 NV</span></button>
+        <button class="block-row" data-goto="khoi-hdnd"><span class="b-name">Khối HĐND</span><span class="b-flag green">Đã đủ</span><span class="b-nums">3/3 có NV · 3 NV</span></button>
+        <button class="block-row" data-goto="khoi-mttq"><span class="b-name">Khối MTTQ</span><span class="b-flag green">Đã đủ</span><span class="b-nums">10/10 có NV · 10 NV</span></button>
+        <button class="block-row" data-goto="khoi-ubnd"><span class="b-name">Khối UBND phường — ① Cơ quan chuyên môn. tổ chức hành chính</span><span class="b-flag amber">78 chưa có NV</span><span class="b-nums">11/89 có NV · 32 NV</span></button>
+        <button class="block-row" data-goto="truong-hoc"><span class="b-name">Khối UBND phường — ② Trường học và đơn vị sự nghiệp công lập</span><span class="b-flag amber">365 chưa có NV</span><span class="b-nums">184/549 có NV · 2.388 NV</span></button>
+        <button class="block-row" data-goto="vu-trang"><span class="b-name">Lực lượng vũ trang / Khác</span><span class="b-flag green">Đã đủ</span><span class="b-nums">2/2 có NV · 2 NV</span></button>
       </div>
       <h3 style="margin-top:16px">🔄 Biến động 12:10 → 14:20 ngày 24/12/2026</h3>
       <ol>
         <li><b>Cán bộ chưa có nhiệm vụ giảm từ 438 xuống 436</b> (cảnh báo iCPV); CBQL còn nhiệm vụ chưa duyệt giảm từ 6 xuống 5.</li>
-        <li><b>Không đổi:</b> 673 cán bộ / 65 đơn vị; đã chốt xếp loại 0; chưa nộp 673; quá hạn 0; đã đánh giá 6; chờ đánh giá 4; Ban Xây dựng Đảng 5 cán bộ, mỗi người 1 nhiệm vụ, Chưa nộp.</li>
+        <li><b>Không đổi:</b> 673 cán bộ / 65 đơn vị; đã chốt xếp loại 0; chưa nộp 673; quá hạn 0; đã đánh giá 6; chờ đánh giá 4.</li>
         <li><b>Điểm KPI trung bình các kỳ trước:</b> Quý I/2026 90,89 · Quý II/2026 90,44 · Quý III/2026 92,23 · Quý IV/2026 93,66. Quý I/2027 chưa có điểm.</li>
       </ol>
-      <p>Ghi chú phạm vi tính: số tổng quan lấy trực tiếp trên iCPV kỳ (Chính thức) Đánh giá Quý I/2027, phạm vi Tất cả đơn vị/chức vụ, chỉ đọc. Chi tiết theo từng đơn vị/từng đồng chí của kỳ này chưa có bản xuất đầy đủ trong hồ sơ — phụ lục chỉ ghi phần đã kiểm chứng, không suy diễn phần còn lại.</p>
+      <p>Ghi chú phạm vi tính: số tổng quan lấy trực tiếp trên iCPV kỳ (Chính thức) Đánh giá Quý I/2027, phạm vi Tất cả đơn vị/chức vụ, chỉ đọc; chi tiết theo khối/đơn vị tổng hợp từ file xuất danh sách cán bộ + nhiệm vụ lúc 12:10 ngày 24/12/2026 (673 cán bộ, 2.554 nhiệm vụ), các tổ trường học gộp vào trường như form Quý IV/2026. Tổng nhiệm vụ theo cột từng cán bộ cộng lại là 2.458, ít hơn 96 so với 2.554 dòng ở danh sách nhiệm vụ — đúng bằng số nhiệm vụ chờ lãnh đạo duyệt, ghi nhận để đối chiếu.</p>
     </div>
   </section>
 
   <div class="panel" style="margin-top:14px">
     <h2>Phụ lục chi tiết</h2>
-    <p>Toàn bộ nội dung chi tiết nằm tại đây và <b>đóng sẵn</b> để trang gọn: bấm nút <b>“Mở chi tiết”</b> ở từng mục mới xem được bảng và nội dung đầy đủ của mục đó.</p>
+    <p>Toàn bộ nội dung chi tiết của báo cáo nằm tại đây và <b>đóng sẵn</b> để trang gọn: bấm nút <b>“Mở chi tiết”</b> ở từng mục (hoặc chọn mục trong mục lục) mới xem được bảng, danh sách nhiệm vụ và nội dung đầy đủ của mục đó.</p>
   </div>
 
-  <section class="group" id="sec-don-doc" data-group="don-doc">
-    <div class="sec-head"><h2>II. Đơn vị cần đôn đốc đăng ký nhiệm vụ</h2><span class="sec-sum">436 cán bộ chưa có nhiệm vụ (14:20) · chi tiết đơn vị theo file xuất 12:10</span></div>
-    <p>Đơn vị chưa có nhiệm vụ nhiều nhất theo file xuất iCPV 12:10 ngày 24/12/2026:</p>
-    <div class="block-rows">
-      <div class="block-row"><span class="b-name">Trạm Y tế phường</span><span class="b-flag amber">Toàn bộ chưa có</span><span class="b-nums">29/29</span></div>
-      <div class="block-row"><span class="b-name">Các tổ chuyên môn trường học (HVCh)</span><span class="b-flag amber">Toàn bộ chưa có</span><span class="b-nums">15–27/tổ</span></div>
-      <div class="block-row"><span class="b-name">Phòng Kinh tế, Hạ tầng và Đô thị</span><span class="b-nums">24/26</span></div>
-      <div class="block-row"><span class="b-name">Văn phòng HĐND và UBND</span><span class="b-nums">17/18</span></div>
-      <div class="block-row"><span class="b-name">Phòng Văn hóa – Xã hội</span><span class="b-nums">13/15</span></div>
+  <section class="group" id="sec-btv" data-group="btv">
+    <div class="sec-head"><h2>II. Danh mục Ban Thường vụ Đảng ủy</h2><span class="sec-sum">Kỳ Quý I/2027 chưa lập danh mục trong hồ sơ</span></div>
+    <p>Danh mục sản phẩm công việc chuẩn của Ban Thường vụ Đảng ủy kỳ Quý I/2027 <b>chưa có trong hồ sơ</b>: theo dự thảo công văn triển khai KPI Quý I/2027, các cơ quan, đơn vị gửi đăng ký về Văn phòng Đảng ủy để tổng hợp, trình xin ý kiến lập danh mục. Khi danh mục được lập, mục này sẽ bóc tách theo trục và người phụ trách như form Quý IV/2026 (43 nội dung). Hiện chỉ ghi nhận trạng thái chờ, không suy diễn nội dung danh mục.</p>
+  </section>
+
+  <section class="group" id="sec-nhom-01" data-group="nhom-01">
+    <div class="sec-head"><h2>III. Nhóm 01 — Lãnh đạo: nhiệm vụ cụ thể từng đồng chí</h2><span class="sec-sum">13 đồng chí · mỗi đồng chí 1 nhiệm vụ · Bấm vào từng đồng chí để mở chi tiết · Số liệu file xuất 24/12/2026 12:10</span></div>
+    <p class="sec-desc">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: các đồng chí lãnh đạo chủ chốt đều đã có 01 nhiệm vụ trên phần mềm, trạng thái Chưa nộp — chưa tới khâu nộp/chốt, chưa có tồn đọng đánh giá.</p>
+
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Lê Thị Kim Hồng</b><span class="role">Bí thư Đảng ủy, Chủ tịch HĐND phường — Đảng ủy phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Trần Thị Hồng Cúc</b><span class="role">Phó Bí thư Thường trực Đảng ủy — Đảng ủy phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Võ Trương Bình</b><span class="role">Phó Bí thư Đảng ủy, Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Thành Trung</b><span class="role">Phó Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Lê Thị Thu Vân</b><span class="role">Phó Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Phan Tiến Đức</b><span class="role">Phó Chủ tịch HĐND phường — Hội đồng nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Thị Quỳnh Như</b><span class="role">Trưởng Ban Xây dựng Đảng — Ban Xây dựng Đảng Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Lý Thanh Huy</b><span class="role">Phó Trưởng Ban Xây dựng Đảng — Ban Xây dựng Đảng Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Hùng Vương</b><span class="role">Chủ nhiệm Ủy ban Kiểm tra Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Phạm Đại Phương</b><span class="role">Chánh Văn phòng Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Hoàng Quốc Liêm</b><span class="role">Chủ tịch Ủy ban MTTQ Việt Nam phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Trần Đức Thuận</b><span class="role">Trưởng Công an phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+    <details class="person-card">
+      <summary>
+        <span class="p-who"><b>Đ/c Hoàng Phước Ánh</b><span class="role">Chỉ huy trưởng Ban CHQS phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 1</span><span class="p-chip">Trạng thái: Chưa nộp</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Kỳ Quý I/2027 đang ở giai đoạn đăng ký: đồng chí đã có 1 nhiệm vụ trên phần mềm KPI, chưa tới khâu nộp/chốt. Danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 chưa lập trong hồ sơ (đang chờ Văn phòng Đảng ủy tổng hợp đăng ký, trình xin ý kiến) nên chưa có phân công danh mục để đối chiếu như kỳ Quý IV/2026.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="group" id="sec-khoi-dang" data-group="khoi-dang">
+    <div class="sec-head"><h2>IV. Khối Đảng</h2><span class="sec-sum">5 đơn vị · 20 người · 20/20 có nhiệm vụ (100.0%) · 23 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">Các cơ quan tham mưu. giúp việc Đảng ủy và Trung tâm Chính trị. Chỉ thống kê tổng theo đơn vị + mức lưu ý.</p>
+    <div class="cards">
+      <article class="unit" id="u-dang-uy" data-name="Đảng ủy phường Tân Phú" data-alert="green">
+        <h3>Đảng ủy phường Tân Phú</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">2</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">2/2</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">2</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-ban-xdd" data-name="Ban Xây dựng Đảng Đảng ủy" data-alert="green">
+        <h3>Ban Xây dựng Đảng Đảng ủy (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">5</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-vp-dang-uy" data-name="Văn phòng Đảng ủy" data-alert="green">
+        <h3>Văn phòng Đảng ủy (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">5</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-ubkt" data-name="Ủy ban Kiểm tra Đảng ủy" data-alert="green">
+        <h3>Ủy ban Kiểm tra Đảng ủy (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">8</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-tt-chinh-tri" data-name="Trung tâm Chính trị phường" data-alert="green">
+        <h3>Trung tâm Chính trị phường (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">3</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">3/3</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">3</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
     </div>
-    <p>Ngoài đăng ký mới, còn <b>96 nhiệm vụ chờ lãnh đạo duyệt</b> và <b>69 nhiệm vụ chưa xác nhận</b> (file xuất 12:10); cảnh báo 14:20 ghi 5 CBQL còn nhiệm vụ chưa duyệt, 3 CBQL còn nhiệm vụ chưa đánh giá.</p>
   </section>
 
-  <section class="group" id="sec-ban-xdd" data-group="ban-xdd">
-    <div class="sec-head"><h2>III. Ban Xây dựng Đảng</h2><span class="sec-sum">5 cán bộ · mỗi người 1 nhiệm vụ · đều Chưa nộp</span></div>
-    <p>Ban Xây dựng Đảng Đảng ủy phường Tân Phú: <b>5 cán bộ, mỗi người 1 nhiệm vụ</b> đã đăng ký kỳ Quý I/2027, trạng thái đánh giá đều <b>Chưa nộp</b> — đúng tiến độ đầu kỳ, chưa tới khâu nộp/chốt. Danh sách tên từng đồng chí đang đối chiếu lại giữa hai lượt đọc iCPV trong ngày 24/12 nên trang này chỉ ghi số tổng, chưa ghi tên.</p>
+  <section class="group" id="sec-khoi-hdnd" data-group="khoi-hdnd">
+    <div class="sec-head"><h2>V. Khối HĐND</h2><span class="sec-sum">3 đơn vị · 3 người · 3/3 có nhiệm vụ (100.0%) · 3 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">Hội đồng nhân dân phường và hai ban của HĐND.</p>
+    <div class="cards">
+      <article class="unit" id="u-hdnd" data-name="Hội đồng nhân dân phường" data-alert="green">
+        <h3>Hội đồng nhân dân phường (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-ban-ktns" data-name="Ban Kinh tế – Ngân sách HĐND" data-alert="green">
+        <h3>Ban Kinh tế – Ngân sách HĐND (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-ban-vhxh" data-name="Ban Văn hóa – Xã hội HĐND" data-alert="green">
+        <h3>Ban Văn hóa – Xã hội HĐND (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="group" id="sec-doi-chieu" data-group="doi-chieu">
-    <div class="sec-head"><h2>IV. Đối chiếu số liệu — hai cách đếm của hệ thống</h2><span class="sec-sum">436 / 438 / 443 chưa có nhiệm vụ · 2.554 / 2.416 tổng nhiệm vụ</span></div>
+  <section class="group" id="sec-khoi-mttq" data-group="khoi-mttq">
+    <div class="sec-head"><h2>VI. Khối MTTQ</h2><span class="sec-sum">1 đơn vị · 10 người · 10/10 có nhiệm vụ (100.0%) · 10 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">Ủy ban Mặt trận Tổ quốc Việt Nam phường.</p>
+    <div class="cards">
+      <article class="unit" id="u-mttq" data-name="Ủy ban MTTQ Việt Nam phường Tân Phú" data-alert="green">
+        <h3>Ủy ban MTTQ Việt Nam phường Tân Phú (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">10</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">10/10</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">10</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="sec-khoi-ubnd" data-group="khoi-ubnd">
+    <div class="sec-head"><h2>VII. Khối UBND phường — ① Cơ quan chuyên môn. tổ chức hành chính</h2><span class="sec-sum">7 đơn vị · 89 người · 11/89 có nhiệm vụ (12.4%) · 32 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">UBND phường. các phòng chuyên môn và đơn vị trực thuộc khối hành chính.</p>
+    <div class="cards">
+      <article class="unit" id="u-ubnd" data-name="Ủy ban nhân dân phường" data-alert="green">
+        <h3>Ủy ban nhân dân phường (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">3</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">3/3</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">3</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-vp-hdnd-ubnd" data-name="Văn phòng HĐND và UBND" data-alert="yellow">
+        <h3>Văn phòng HĐND và UBND (+ 1 tổ)</h3>
+        <span class="badge amber">🟡 Còn 17 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">18</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/18</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">5.6%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:5.6%"></i></div>
+        <p class="u-note plain">Còn 17/18 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-phong-ktht" data-name="Phòng Kinh tế. Hạ tầng và Đô thị" data-alert="yellow">
+        <h3>Phòng Kinh tế. Hạ tầng và Đô thị (+ 1 tổ)</h3>
+        <span class="badge amber">🟡 Còn 24 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">26</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">2/26</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">2</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">7.7%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:7.7%"></i></div>
+        <p class="u-note plain">Còn 24/26 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-phong-vhxh" data-name="Phòng Văn hóa – Xã hội" data-alert="yellow">
+        <h3>Phòng Văn hóa – Xã hội (+ 1 tổ)</h3>
+        <span class="badge amber">🟡 Còn 13 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">15</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">2/15</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">2</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">13.3%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:13.3%"></i></div>
+        <p class="u-note plain">Còn 13/15 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-tt-hanh-chinh-cong" data-name="Trung tâm Hành chính công" data-alert="yellow">
+        <h3>Trung tâm Hành chính công (+ 1 tổ)</h3>
+        <span class="badge amber">🟡 Còn 6 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">7</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/7</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">14.3%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:14.3%"></i></div>
+        <p class="u-note plain">Còn 6/7 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-tt-cung-ung" data-name="Trung tâm cung ứng dịch vụ công" data-alert="yellow">
+        <h3>Trung tâm cung ứng dịch vụ công (+ 1 tổ)</h3>
+        <span class="badge amber">🟡 Còn 7 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">9</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">2/9</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">23</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">22.2%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:22.2%"></i></div>
+        <p class="u-note plain">Còn 7/9 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-bqlda" data-name="Ban Quản lý dự án đầu tư xây dựng" data-alert="red">
+        <h3>Ban Quản lý dự án đầu tư xây dựng (+ 1 tổ)</h3>
+        <span class="badge red">🔴 Chưa ai đăng ký</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">11</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0/11</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">0.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:0.0%"></i></div>
+        <p class="u-note plain">Toàn bộ 11 cán bộ chưa có nhiệm vụ — cần đôn đốc đăng ký ngay.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="sec-truong-hoc" data-group="truong-hoc">
+    <div class="sec-head"><h2>VIII. Khối UBND phường — ② Trường học và đơn vị sự nghiệp công lập</h2><span class="sec-sum">7 đơn vị · 549 người · 184/549 có nhiệm vụ (33.5%) · 2.388 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">06 trường học (đã gộp các tổ vào trường) và Trạm Y tế phường.</p>
+    <div class="cards">
+      <article class="unit" id="u-th-huynh-van-chinh" data-name="Trường Tiểu học Huỳnh Văn Chính" data-alert="red">
+        <h3>Trường Tiểu học Huỳnh Văn Chính (+ 7 tổ)</h3>
+        <span class="badge red">🔴 Chưa ai đăng ký</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">127</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0/127</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">0.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:0.0%"></i></div>
+        <p class="u-note plain">Toàn bộ 127 cán bộ chưa có nhiệm vụ — cần đôn đốc đăng ký ngay.</p>
+      </article>
+      <article class="unit" id="u-th-ho-van-cuong" data-name="Trường Tiểu học Hồ Văn Cường" data-alert="yellow">
+        <h3>Trường Tiểu học Hồ Văn Cường (+ 9 tổ)</h3>
+        <span class="badge amber">🟡 Còn 12 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">79</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">67/79</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">994</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">84.8%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:84.8%"></i></div>
+        <p class="u-note plain">Còn 12/79 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-thcs-nguyen-trai" data-name="Trường THCS Nguyễn Trãi" data-alert="red">
+        <h3>Trường THCS Nguyễn Trãi (+ 10 tổ)</h3>
+        <span class="badge red">🔴 Chưa ai đăng ký</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">116</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0/116</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">0.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:0.0%"></i></div>
+        <p class="u-note plain">Toàn bộ 116 cán bộ chưa có nhiệm vụ — cần đôn đốc đăng ký ngay.</p>
+      </article>
+      <article class="unit" id="u-thcs-hoang-dieu" data-name="Trường THCS Hoàng Diệu" data-alert="red">
+        <h3>Trường THCS Hoàng Diệu (+ 8 tổ)</h3>
+        <span class="badge red">🔴 Chưa ai đăng ký</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">80</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0/80</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">0.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:0.0%"></i></div>
+        <p class="u-note plain">Toàn bộ 80 cán bộ chưa có nhiệm vụ — cần đôn đốc đăng ký ngay.</p>
+      </article>
+      <article class="unit" id="u-mn-huong-duong" data-name="Trường Mầm non Hướng Dương" data-alert="green">
+        <h3>Trường Mầm non Hướng Dương (+ 6 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">50</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">50/50</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">778</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-mn-phuong-hong" data-name="Trường Mầm non Phượng Hồng" data-alert="yellow">
+        <h3>Trường Mầm non Phượng Hồng (+ 6 tổ)</h3>
+        <span class="badge amber">🟡 Còn 1 chưa có nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">68</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">67/68</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">616</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">98.5%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:98.5%"></i></div>
+        <p class="u-note plain">Còn 1/68 cán bộ chưa có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-tram-y-te" data-name="Trạm Y tế phường" data-alert="red">
+        <h3>Trạm Y tế phường (+ 1 tổ)</h3>
+        <span class="badge red">🔴 Chưa ai đăng ký</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">29</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0/29</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">0.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:0.0%"></i></div>
+        <p class="u-note plain">Toàn bộ 29 cán bộ chưa có nhiệm vụ — cần đôn đốc đăng ký ngay.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="sec-vu-trang" data-group="vu-trang">
+    <div class="sec-head"><h2>IX. Lực lượng vũ trang / Khác</h2><span class="sec-sum">2 đơn vị · 2 người · 2/2 có nhiệm vụ (100.0%) · 2 nhiệm vụ · Số liệu file xuất iCPV 24/12/2026 12:10</span></div>
+    <p class="sec-desc">Công an phường và Ban Chỉ huy Quân sự phường.</p>
+    <div class="cards">
+      <article class="unit" id="u-cong-an" data-name="Công an phường Tân Phú" data-alert="green">
+        <h3>Công an phường Tân Phú (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+      <article class="unit" id="u-ban-chqs" data-name="Ban CHQS phường Tân Phú" data-alert="green">
+        <h3>Ban CHQS phường Tân Phú (+ 1 tổ)</h3>
+        <span class="badge green">🟢 Đã đăng ký đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có nhiệm vụ</div></div><div class="u-stat"><div class="n">1</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100.0%</div><div class="l">Tỷ lệ có NV</div></div></div>
+        <div class="bar"><i style="width:100.0%"></i></div>
+        <p class="u-note green">Toàn bộ cán bộ đã có nhiệm vụ kỳ Quý I/2027.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="group" id="sec-luu-y" data-group="luu-y">
+    <div class="sec-head"><h2>X. Lưu ý tổng hợp</h2><span class="sec-sum">Hai cách đếm của hệ thống · phạm vi số liệu</span></div>
     <h3>📌 Cán bộ chưa có nhiệm vụ: 436, 438 hay 443?</h3>
-    <p>Cảnh báo trên trang iCPV ghi <b>438</b> lúc 12:10 và <b>436</b> lúc 14:20 ngày 24/12/2026. File xuất danh sách cùng lúc 12:10 đếm <b>443</b> cán bộ có tổng số nhiệm vụ = 0 (230 cán bộ có nhiệm vụ). Lệch 5–7 người giữa hai cách đếm của hệ thống — ghi nhận chênh lệch, chưa kết luận số nào chuẩn.</p>
+    <p>Cảnh báo trên trang iCPV ghi <b>438</b> lúc 12:10 và <b>436</b> lúc 14:20 ngày 24/12/2026. File xuất danh sách cùng lúc 12:10 đếm <b>443</b> cán bộ có tổng số nhiệm vụ = 0 (230 cán bộ có nhiệm vụ). Lệch 5–7 người giữa hai cách đếm của hệ thống — ghi nhận chênh lệch, chưa kết luận số nào chuẩn. Số theo khối/đơn vị ở phụ lục tính theo file xuất.</p>
     <h3>📌 Tổng nhiệm vụ: 2.554 hay 2.416?</h3>
     <p>File xuất 12:10 có <b>2.554</b> dòng nhiệm vụ. Trang Báo cáo sử dụng phần mềm 14:20 hiện tổng <b>2.416</b> theo định nghĩa ghi rõ trên trang: nhiệm vụ giao xuống 801 + nhiệm vụ tự đăng ký đã được duyệt 1.615. Hai số khác định nghĩa, không kết luận tổng nhiệm vụ đã giảm.</p>
+    <p>Ban Xây dựng Đảng theo file xuất 12:10: 5 cán bộ (Nguyễn Thị Quỳnh Như, Lý Thanh Huy, Nguyễn Trung Tấn, Phạm Thị Trúc Mai, Trần Thị Thanh Vy), mỗi người 1 nhiệm vụ, Chưa nộp.</p>
   </section>
 
   <section class="group" id="sec-de-xuat" data-group="de-xuat">
-    <div class="sec-head"><h2>V. Đề xuất, kiến nghị</h2><span class="sec-sum">3 kiến nghị · kỳ Quý I/2027 đang ở giai đoạn đăng ký</span></div>
+    <div class="sec-head"><h2>XI. Đề xuất, kiến nghị</h2><span class="sec-sum">Kỳ Quý I/2027 đang ở giai đoạn đăng ký</span></div>
     <ol>
       <li>Đôn đốc các đơn vị chưa có nhiệm vụ hoàn thành đăng ký KPI Quý I/2027, trước hết Trạm Y tế, các tổ chuyên môn trường học, Phòng KTHTĐT, Văn phòng HĐND-UBND, Phòng VHXH.</li>
       <li>Lãnh đạo duyệt 96 nhiệm vụ chờ duyệt, xác nhận 69 nhiệm vụ chưa xác nhận (số 12:10); xử lý cảnh báo 5 CBQL chưa duyệt, 3 CBQL chưa đánh giá.</li>
-      <li>Cập nhật lại trang này sau khi đăng ký xong để đo tỷ lệ có nhiệm vụ theo từng đơn vị, theo đúng form Dashboard KPI Quý IV/2026.</li>
+      <li>Văn phòng Đảng ủy tổng hợp đăng ký của các đơn vị, trình xin ý kiến lập danh mục sản phẩm công việc chuẩn của Ban Thường vụ kỳ Quý I/2027 để bổ sung mục II như form Quý IV/2026.</li>
+      <li>Cập nhật lại trang này sau khi đăng ký xong để đo tỷ lệ có nhiệm vụ theo từng đơn vị.</li>
     </ol>
+  </section>
+
+  <section class="group" id="sec-kho-khan" data-group="kho-khan">
+    <div class="sec-head"><h2>XII. Khó khăn, vướng mắc của các đơn vị</h2><span class="sec-sum">Chưa có báo cáo khó khăn kỳ Quý I/2027 trong hồ sơ</span></div>
+    <p>Chưa có báo cáo khó khăn, vướng mắc của các đơn vị đối với kỳ Quý I/2027 trong hồ sơ tại thời điểm cập nhật 24/12/2026. Mục này giữ đúng form Quý IV/2026 và sẽ bổ sung khi có báo cáo của đơn vị.</p>
   </section>
 
 </main>
@@ -373,7 +743,7 @@ section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);m
 <script>
 (function(){
   // ===== Phụ lục chi tiết: đóng mặc định, bấm mới mở =====
-  var DETAIL = ['don-doc','ban-xdd','doi-chieu','de-xuat'];
+  var DETAIL = ['btv','nhom-01','khoi-dang','khoi-hdnd','khoi-mttq','khoi-ubnd','truong-hoc','vu-trang','luu-y','de-xuat','kho-khan'];
   var secs = [];
   DETAIL.forEach(function(g){
     var sec = document.querySelector('section.group[data-group="'+g+'"]');
