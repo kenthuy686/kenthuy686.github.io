@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Dashboard KPI Quý IV/2026 — Phường Tân Phú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface2:#eef1f5; --ink:#17212e; --muted:#5a6b80; --line:#dde3ea;
+  --red:#b4232a; --red-bg:#fdecec; --red-ink:#8f1d22;
+  --navy:#1b3a5c; --navy-bg:#e8eef5;
+  --amber:#9a6a00; --amber-bg:#fdf3d7; --amber-border:#e3c15c;
+  --green:#1d7a3a; --green-bg:#e6f4ea;
+  --shadow:0 1px 3px rgba(16,30,50,.08),0 4px 14px rgba(16,30,50,.05);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161e; --surface:#1b222d; --surface2:#232d3b; --ink:#e9edf3; --muted:#9fb0c3; --line:#2e3a4a;
+    --red:#e5534b; --red-bg:#3a2226; --red-ink:#ff9d97;
+    --navy:#7aa7d9; --navy-bg:#223349;
+    --amber:#e0b84f; --amber-bg:#3a3118; --amber-border:#6b5a22;
+    --green:#5cc97a; --green-bg:#1e3325;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+a{color:var(--navy)}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ===== Layout ===== */
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;width:264px;flex:0 0 264px;padding:20px 14px;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);z-index:20}
+.main{flex:1;min-width:0;padding:22px 26px 60px}
+.side-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 8px 8px}
+.side-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;margin-bottom:2px}
+.nav-item:hover{background:var(--surface2)}
+.nav-item.active{background:var(--navy-bg);border-color:var(--line);font-weight:700}
+.nav-item .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.nav-item .cnt{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+.nav-item .alert-n{background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:auto}
+.side-note{margin:16px 8px 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.side-note b{color:var(--ink)}
+
+/* ===== Hero ===== */
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#16304e 0%,#1b3a5c 55%,#7a1f24 130%)}
+.hero h1{margin:0 0 6px;font-size:clamp(21px,3.2vw,30px);line-height:1.25;font-weight:800}
+.hero p{margin:0;opacity:.88;max-width:760px;font-size:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.chip.solid{background:#fff;color:#16304e;border-color:#fff}
+
+/* ===== KPI cards ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .k-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-value{font-size:30px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+.kpi .k-value small{font-size:15px;font-weight:600;color:var(--muted)}
+.kpi .k-sub{font-size:12.5px;color:var(--muted)}
+.kpi.red .k-value{color:var(--red)}
+.bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.bar.amber>i{background:#d99a06}.bar.red>i{background:var(--red)}.bar.navy>i{background:var(--navy)}
+
+/* ===== Controls ===== */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px;position:sticky;top:0;z-index:15;background:var(--bg);padding:10px 0}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:0 12px}
+.search input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;outline:none;padding:9px 0}
+.toggle{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.toggle[aria-pressed="true"]{background:var(--red-bg);border-color:var(--red);color:var(--red-ink)}
+.result-line{font-size:13px;color:var(--muted);margin:6px 2px 0}
+
+/* ===== Sections ===== */
+section.group{margin-top:34px;scroll-margin-top:70px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:20px;font-weight:800}
+.sec-head .sec-sum{font-size:13px;color:var(--muted);font-weight:600}
+.sec-desc{font-size:13.5px;color:var(--muted);margin:8px 0 14px;max-width:900px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.unit h3{margin:0;font-size:15.5px;line-height:1.35}
+.unit .u-stats{display:flex;gap:16px;flex-wrap:wrap}
+.u-stat .n{font-size:20px;font-weight:800;line-height:1.1}
+.u-stat .l{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.unit .u-note{font-size:13px;border-radius:9px;padding:9px 11px;line-height:1.5}
+.u-note.red{background:var(--red-bg);color:var(--red-ink)}
+.u-note.amber{background:var(--amber-bg);color:var(--amber)}
+.u-note.green{background:var(--green-bg);color:var(--green)}
+.u-note.plain{background:var(--surface2);color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;width:fit-content}
+.badge.red{background:var(--red);color:#fff}
+.badge.amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.badge.green{background:var(--green-bg);color:var(--green);border:1px solid currentColor}
+.unit .bar{margin-top:2px}
+
+/* ===== Tables ===== */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--surface2);text-align:left;padding:11px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person b{display:block;font-size:14px}
+.person .role{color:var(--navy);font-weight:600;font-size:12.5px}
+.person .unit-name{color:var(--muted);font-size:12px}
+.flag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin:1px 2px 1px 0}
+.flag.red{background:var(--red-bg);color:var(--red-ink)}
+.flag.amber{background:var(--amber-bg);color:var(--amber)}
+.flag.gray{background:var(--surface2);color:var(--muted)}
+.footnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* ===== School sub-tables ===== */
+details.sub{border-top:1px dashed var(--line);padding-top:8px}
+details.sub summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--navy);padding:6px 0;list-style:none}
+details.sub summary::-webkit-details-marker{display:none}
+details.sub summary::before{content:"▸ "}
+details.sub[open ] summary::before{content:"▾ "}
+.sub-table{width:100%;font-size:12.5px;margin-top:6px}
+.sub-table td,.sub-table th{padding:6px 8px}
+.sub-table th{background:transparent;text-transform:none;letter-spacing:0;font-size:12px}
+
+/* ===== Alert summary ===== */
+.alert-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.alert-card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber-border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.alert-card.red{border-left-color:var(--red)}
+.alert-card h4{margin:0 0 5px;font-size:14.5px}
+.alert-card p{margin:0;font-size:13px;color:var(--muted)}
+.alert-card .go{margin-top:9px;font-size:12.5px;font-weight:700;background:none;border:0;color:var(--navy);cursor:pointer;padding:4px 0;font:inherit}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.axis-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+.axis-row .bar{margin:0}
+ol.rec{margin:0;padding-left:20px}
+ol.rec li{margin-bottom:10px;font-size:14px}
+ol.rec li b{display:block}
+.hidden{display:none !important}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);margin-top:14px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* ===== TOC tree (khối → đơn vị) ===== */
+.nav-sub{display:block;width:calc(100% - 22px);margin:0 0 2px 22px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;min-height:2rem}
+.nav-sub:hover{background:var(--surface2);color:var(--ink)}
+.nav-sub.active{background:var(--navy-bg);color:var(--ink);font-weight:700}
+.nav-subhead{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 8px 4px 22px}
+.unit{scroll-margin-top:84px}
+.unit.flash{outline:3px solid var(--amber-border);outline-offset:2px}
+@media (max-width:900px){
+  .sidebar .nav-subhead{display:none}
+  .nav-sub{width:auto;margin:0;white-space:nowrap}
+}
+
+/* ===== Nhóm 01 — thẻ đồng chí mở ra xem nhiệm vụ ===== */
+details.person-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+details.person-card summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 18px;min-height:2.25rem}
+details.person-card summary::-webkit-details-marker{display:none}
+details.person-card summary::after{content:"▸ Mở nhiệm vụ";margin-left:auto;font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap}
+details.person-card[open] summary::after{content:"▾ Thu gọn"}
+.p-who b{font-size:15.5px;display:block;line-height:1.3}
+.p-who .role{color:var(--navy);font-weight:600;font-size:12.5px;display:block}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--muted)}
+.p-chip.ok{background:var(--green-bg);color:var(--green)}
+.p-chip.warn{background:var(--amber-bg);color:var(--amber)}
+.p-chip.over{background:var(--red-bg);color:var(--red-ink)}
+.p-body{border-top:1px solid var(--line);padding:14px 18px 18px}
+.p-body h4{margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.p-body h4:first-of-type{margin-top:10px}
+ul.tasks{list-style:none;margin:0;padding:0}
+ul.tasks li{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;font-size:13.5px;background:var(--surface)}
+ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
+.tt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12px;background:var(--navy-bg);color:var(--navy);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.due{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.st{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st.ok{background:var(--green-bg);color:var(--green)}
+.st.warn{background:var(--surface);color:var(--amber);border:1px solid var(--amber-border)}
+.st.part{background:var(--surface);color:var(--amber);border:1px dashed var(--amber-border)}
+.st.over{background:var(--red);color:#fff}
+.btv-lead{background:var(--green-bg);border:1px solid var(--green);border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:8px}
+.p-meta{font-size:13.5px;color:var(--muted)}
+.p-meta b{color:var(--ink)}
+.totals-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.totals-strip .p-chip{font-size:12.5px;padding:5px 12px}
+
+/* ===== Hạn cứng trong mục Đề xuất ===== */
+.deadline-box{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.deadline-box .dl-title{font-size:17px;font-weight:800;color:var(--red-ink);margin:0 0 4px}
+.deadline-box p{margin:0;font-size:13.5px}
+
+/* ===== Tổng hợp theo khối (mặt tiền) ===== */
+.block-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.block-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer}
+.block-row:last-child{border-bottom:0}
+.block-row .b-name{font-weight:600}
+.block-row .b-nums{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.block-row .b-flag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.block-row .b-flag.red{background:var(--red-bg);color:var(--red-ink)}
+.block-row .b-flag.amber{background:var(--amber-bg);color:var(--amber)}
+.block-row .b-flag.green{background:var(--green-bg);color:var(--green)}
+@media (max-width:700px){.block-rows{grid-template-columns:1fr}}
+
+/* ===== Chi tiết trong Tổng quan — đóng sẵn ===== */
+details.mini-details{margin-top:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:4px 18px 14px}
+details.mini-details>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);padding:12px 0 4px;list-style:none}
+details.mini-details>summary::-webkit-details-marker{display:none}
+details.mini-details>summary::before{content:"▸ "}
+details.mini-details[open]>summary::before{content:"▾ "}
+details.mini-details .panel{box-shadow:none;margin-top:12px}
+
+/* ===== Phụ lục chi tiết — đóng mặc định, bấm mới mở ===== */
+.appendix-intro{margin-top:40px;border-top:3px solid var(--ink);padding-top:18px}
+.appendix-intro h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.appendix-intro p{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:860px}
+.appendix-actions{display:flex;flex-wrap:wrap;gap:8px}
+.appendix-actions button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+section.group.appendix .sec-head{align-items:center}
+.sec-toggle{margin-left:auto;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:2.25rem}
+.sec-toggle[aria-expanded="true"]{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+section.group.appendix .sec-body{margin-top:14px}
+section.group.appendix.collapsed .sec-body{display:none}
+section.group.appendix.collapsed{margin-top:22px}
+section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);margin-bottom:0}
+
+/* ===== Bảng khó khăn theo đơn vị — xếp chồng trên mobile ===== */
+@media (max-width:900px){
+  table.diff thead{display:none}
+  table.diff,table.diff tbody,table.diff tr,table.diff td{display:block;width:100%}
+  table.diff tr{border-bottom:2px solid var(--line);padding:8px 4px}
+  table.diff td{border-bottom:0;padding:5px 12px;text-align:left !important;white-space:normal}
+  table.diff td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  table.diff td:first-child::before{display:none}
+  table.diff td:first-child{font-weight:700;font-size:14.5px}
+}
+
+/* ===== Mobile ===== */
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:sticky;top:0;height:auto;width:100%;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;overflow-x:auto;overflow-y:hidden}
+  .sidebar .side-label,.sidebar .side-note{display:none}
+  .sidebar nav{display:flex;gap:6px;width:max-content}
+  .nav-item{white-space:nowrap;width:auto;margin:0}
+  .main{padding:16px 14px 50px;width:100%}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .controls{top:52px}
+  /* Leader table -> stacked cards */
+  table.leaders thead{display:none}
+  table.leaders,table.leaders tbody,table.leaders tr,table.leaders td{display:block;width:100%}
+  table.leaders tr{border-bottom:2px solid var(--line);padding:8px 4px}
+  table.leaders td{border-bottom:0;padding:5px 12px;text-align:left !important;white-space:normal}
+  table.leaders td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  table.leaders td.person::before{display:none}
+}
+@media (max-width:520px){.kpi-grid{grid-template-columns:1fr}.kpi .k-value{font-size:26px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ============ SIDEBAR / MỤC LỤC ============ -->
+<aside class="sidebar" aria-label="Mục lục theo nhóm đơn vị">
+  <div class="side-label">Tổng quan — hiển thị ngay</div>
+  <nav id="toc">
+
+    <button class="nav-item active" data-filter="all"><span class="dot" style="background:var(--navy)"></span>Tất cả</button>
+    <button class="nav-item" data-filter="tong-quan"><span class="dot" style="background:#1d7a3a"></span>Tổng quan toàn phường</button>
+    <div class="side-label" style="margin-left:8px">Phụ lục chi tiết — bấm để mở</div>
+    <button class="nav-item" data-filter="btv"><span class="dot" style="background:#b4232a"></span>Danh mục Ban Thường vụ<span class="cnt">40/43 ✓</span></button>
+    <button class="nav-item" data-filter="nhom-01"><span class="dot" style="background:var(--red)"></span>Nhóm 01 — Lãnh đạo<span class="cnt">12 đ/c</span></button>
+    <button class="nav-item" data-filter="khoi-dang"><span class="dot" style="background:#b4232a"></span>Khối Đảng<span class="cnt">5 đv</span></button>
+    <button class="nav-sub" data-unit="u-dang-uy">Đảng ủy phường</button>
+    <button class="nav-sub" data-unit="u-ban-xdd">Ban Xây dựng Đảng</button>
+    <button class="nav-sub" data-unit="u-vp-dang-uy">Văn phòng Đảng ủy</button>
+    <button class="nav-sub" data-unit="u-ubkt">Ủy ban Kiểm tra Đảng ủy</button>
+    <button class="nav-sub" data-unit="u-tt-chinh-tri">Trung tâm Chính trị</button>
+    <button class="nav-item" data-filter="khoi-hdnd"><span class="dot" style="background:#c2410c"></span>Khối HĐND<span class="alert-n">2 đỏ</span></button>
+    <button class="nav-sub" data-unit="u-hdnd">Hội đồng nhân dân phường</button>
+    <button class="nav-sub" data-unit="u-ban-ktns">Ban Kinh tế – Ngân sách</button>
+    <button class="nav-sub" data-unit="u-ban-vhxh">Ban Văn hóa – Xã hội</button>
+    <button class="nav-item" data-filter="khoi-mttq"><span class="dot" style="background:#0e7490"></span>Khối MTTQ<span class="cnt">1 đv</span></button>
+    <button class="nav-sub" data-unit="u-mttq">Ủy ban MTTQ Việt Nam phường</button>
+    <button class="nav-item" data-filter="khoi-ubnd"><span class="dot" style="background:#1b3a5c"></span>Khối UBND phường<span class="cnt">7 đv</span></button>
+    <div class="nav-subhead">① Cơ quan chuyên môn, tổ chức hành chính</div>
+    <button class="nav-sub" data-unit="u-ubnd">Ủy ban nhân dân phường</button>
+    <button class="nav-sub" data-unit="u-vp-hdnd-ubnd">Văn phòng HĐND và UBND</button>
+    <button class="nav-sub" data-unit="u-phong-ktht">Phòng Kinh tế, Hạ tầng và Đô thị</button>
+    <button class="nav-sub" data-unit="u-phong-vhxh">Phòng Văn hóa – Xã hội</button>
+    <button class="nav-sub" data-unit="u-tt-hanh-chinh-cong">Trung tâm Hành chính công</button>
+    <button class="nav-sub" data-unit="u-tt-cung-ung">Trung tâm cung ứng dịch vụ công</button>
+    <button class="nav-sub" data-unit="u-bqlda">Ban Quản lý dự án ĐTXD</button>
+    <button class="nav-item" data-filter="truong-hoc"><span class="dot" style="background:#4d7c0f"></span>Khối UBND — ② Trường học &amp; ĐV sự nghiệp<span class="cnt">7 đv</span></button>
+    <button class="nav-sub" data-unit="u-th-huynh-van-chinh">TH Huỳnh Văn Chính</button>
+    <button class="nav-sub" data-unit="u-th-ho-van-cuong">TH Hồ Văn Cường</button>
+    <button class="nav-sub" data-unit="u-thcs-nguyen-trai">THCS Nguyễn Trãi</button>
+    <button class="nav-sub" data-unit="u-thcs-hoang-dieu">THCS Hoàng Diệu</button>
+    <button class="nav-sub" data-unit="u-mn-huong-duong">MN Hướng Dương</button>
+    <button class="nav-sub" data-unit="u-mn-phuong-hong">MN Phượng Hồng</button>
+    <button class="nav-sub" data-unit="u-tram-y-te">Trạm Y tế phường</button>
+    <button class="nav-item" data-filter="vu-trang"><span class="dot" style="background:#57534e"></span>Lực lượng vũ trang / Khác<span class="cnt">2 đv</span></button>
+    <button class="nav-sub" data-unit="u-cong-an">Công an phường</button>
+    <button class="nav-sub" data-unit="u-chqs">Ban CHQS phường</button>
+    <button class="nav-item" data-filter="bao-dong"><span class="dot" style="background:var(--red)"></span>Lưu ý tổng hợp<span class="alert-n">8 mục</span></button>
+    <button class="nav-item" data-filter="de-xuat"><span class="dot" style="background:#9a6a00"></span>Đề xuất, kiến nghị</button>
+    <button class="nav-item" data-filter="kho-khan"><span class="dot" style="background:#c2410c"></span>Khó khăn, vướng mắc của các đơn vị<span class="cnt">25 đv</span></button>
+  </nav>
+  <div class="side-note">
+    <b>Cách đọc mức lưu ý</b><br>
+    🔴 <b>Đỏ:</b> chưa có SPCV hoặc chưa nhập danh mục đơn vị.<br>
+    🟡 <b>Vàng:</b> có cá nhân chỉ 01–02 nhiệm vụ, cá nhân ≥40 nhiệm vụ, hoặc còn nhiệm vụ tập thể chưa giao.<br>
+    🟢 <b>Xanh:</b> không cần lưu ý.
+  </div>
+  <div class="side-note">Nguồn: Báo cáo Ban Xây dựng Đảng đã duyệt ngày 29/11/2026 + số liệu phần mềm iCPV và file Excel phần mềm — <b>Số liệu chốt ngày 29 tháng 11 năm 2026</b>; tiến độ danh mục Ban Thường vụ theo file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive đối chiếu ngày 29/11/2026 (không đổi).</div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="main">
+
+  <div class="hero">
+    <h1>Tiến độ đăng ký công việc trên Hệ thống KPI — Quý IV/2026</h1>
+    <p>Phường Tân Phú · Trang này chỉ hiển thị <b>số tổng quan</b> toàn phường và tổng hợp theo từng khối. Toàn bộ nội dung chi tiết — danh mục Ban Thường vụ, nhiệm vụ từng đồng chí Nhóm 01, từng đơn vị, lưu ý, đề xuất và khó khăn — nằm ở <b>Phụ lục chi tiết</b> ở cuối trang: bấm vào từng mục mới mở ra xem.</p>
+    <div class="hero-meta">
+      <span class="chip solid">📅 Số liệu chốt ngày 29 tháng 11 năm 2026</span>
+      <span class="chip">65 đơn vị · 676 người dùng · 672 thuộc diện đánh giá</span>
+      <span class="chip">11.405 nhiệm vụ toàn phường · Danh mục Ban Thường vụ (tổng 43 nội dung): 40 đã hoàn thành (93,0%)</span>
+    </div>
+  </div>
+
+  <div class="controls" role="search">
+    <label class="search">🔎 <input id="q" type="search" placeholder="Tìm đơn vị, trường, tổ… (vd: Phượng Hồng, Kinh tế, Văn phòng)" aria-label="Tìm kiếm đơn vị"></label>
+    <button class="toggle" id="alertOnly" aria-pressed="false">⚠ Chỉ xem mục cần lưu ý</button>
+  </div>
+  <p class="result-line" id="resultLine"></p>
+
+  <!-- ===== TỔNG QUAN ===== -->
+  <section class="group" id="sec-tong-quan" data-group="tong-quan">
+    <div class="sec-head"><h2>I. Tổng quan toàn phường</h2><span class="sec-sum">65 đơn vị · 676 người dùng · 672 thuộc diện đánh giá · kỳ đánh giá Quý IV/2026 · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Cá nhân có SPCV (diện đánh giá)</div><div class="k-value">99,7<small>%</small></div><div class="k-sub">670 / 672 người thuộc diện đánh giá — còn <b>02</b> cá nhân chưa có SPCV, đều thuộc Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng (tổ có 11/13 người có SPCV)</div><div class="bar"><i style="width:99.7%"></i></div></div>
+      <div class="kpi"><div class="k-label">Đơn vị đã nhập danh mục</div><div class="k-value">96,92<small>%</small></div><div class="k-sub">63 / 65 đơn vị — còn <b>02</b> đơn vị chưa nhập danh mục, đều là hai ban của HĐND phường: Ban Kinh tế – Ngân sách và Ban Văn hóa – Xã hội</div><div class="bar navy"><i style="width:96.92%"></i></div></div>
+      <div class="kpi"><div class="k-label">Tổng số nhiệm vụ toàn phường</div><div class="k-value">11.405</div><div class="k-sub">Được giao <b>5.011</b> (43,94%) · Tự đăng ký <b>6.394</b> (56,06%) — tăng <b>171</b> nhiệm vụ so với 11.234 ngày 25/11/2026</div></div>
+      <div class="kpi"><div class="k-label">Công việc đã hoàn thành (cộng dồn)</div><div class="k-value">11.245</div><div class="k-sub">Đã gửi đánh giá: <b>10.617</b> · Đã được đánh giá: <b>10.154</b> (95,64%) · Chờ lãnh đạo đánh giá: <b>463</b></div><div class="bar"><i style="width:95.64%"></i></div></div>
+      <div class="kpi"><div class="k-label">Xếp loại Quý IV/2026</div><div class="k-value">0 <small>/ 672 — chưa chốt</small></div><div class="k-sub">Hạn chốt của kỳ: <b>15/12/2026</b>. Điểm KPI trung bình Quý III/2026: <b>92,22/100</b></div><div class="bar amber"><i style="width:0%"></i></div></div>
+      <div class="kpi"><div class="k-label">Nội dung BTV đã hoàn thành</div><div class="k-value">40 <small>/ 43 (93,0%)</small></div><div class="k-sub">Giữ nguyên theo đối chiếu ngày 29/11/2026. Còn <b>01</b> nội dung chưa hoàn thành (TT 29) và <b>02</b> nội dung hoàn thành một phần (TT 14, TT 24) — hạn chung 15/12/2026. Xem bóc tách tại mục II và Nhóm 01</div><div class="bar"><i style="width:93%"></i></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Tổng hợp theo khối — bấm vào từng khối để mở chi tiết ở Phụ lục</h3>
+      <div class="block-rows">
+        <button class="block-row" data-goto="btv"><span class="b-name">Danh mục Ban Thường vụ</span><span class="b-flag amber">3 chưa xong</span><span class="b-nums">40/43 HT</span></button>
+        <button class="block-row" data-goto="nhom-01"><span class="b-name">Nhóm 01 — Lãnh đạo (12 đ/c)</span><span class="b-flag amber">8 tồn · 29 chờ ĐG</span><span class="b-nums">254 NV</span></button>
+        <button class="block-row" data-goto="khoi-dang"><span class="b-name">Khối Đảng</span><span class="b-flag green">Ổn định</span><span class="b-nums">20 người · 329 NV</span></button>
+        <button class="block-row" data-goto="khoi-hdnd"><span class="b-name">Khối HĐND</span><span class="b-flag red">2 đơn vị chưa nhập danh mục</span><span class="b-nums">2 người · 36 NV</span></button>
+        <button class="block-row" data-goto="khoi-mttq"><span class="b-name">Khối MTTQ</span><span class="b-flag amber">1 NV chưa giao</span><span class="b-nums">10 người · 174 NV</span></button>
+        <button class="block-row" data-goto="khoi-ubnd"><span class="b-name">Khối UBND — cơ quan chuyên môn</span><span class="b-flag amber">47 NV chưa giao</span><span class="b-nums">88 người · 1.665 NV</span></button>
+        <button class="block-row" data-goto="truong-hoc"><span class="b-name">Trường học &amp; đơn vị sự nghiệp</span><span class="b-flag amber">2 chưa có SPCV</span><span class="b-nums">548 người · 9.125 NV</span></button>
+        <button class="block-row" data-goto="vu-trang"><span class="b-name">Lực lượng vũ trang / Khác</span><span class="b-flag amber">15 NV chưa giao</span><span class="b-nums">2 người · 41 NV</span></button>
+      </div>
+      <p class="footnote" style="margin-top:8px">Số liệu chốt ngày 29 tháng 11 năm 2026. Chi tiết từng khối, từng đơn vị và từng đồng chí nằm trong Phụ lục chi tiết bên dưới — bấm vào dòng khối hoặc dùng mục lục để mở đúng mục cần xem.</p>
+    </div>
+    <details class="mini-details">
+      <summary>Xem thêm: biến động so với 25/11/2026 · 144 nhiệm vụ tập thể chưa giao · ghi chú phạm vi tính</summary>
+    <div class="panel" style="border-color:var(--amber-border)">
+      <h3>🔄 Biến động so với ngày 25/11/2026</h3>
+      <ol class="rec">
+        <li><b>Diện đánh giá giảm từ 674 xuống 672 người; cá nhân có SPCV giảm từ 674 xuống 670 người.</b> Toàn phường còn 02 cá nhân chưa có SPCV, đều thuộc Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng (tổ có 11/13 người có SPCV).</li>
+        <li><b>Tổng nhiệm vụ tăng 171, từ 11.234 lên 11.405 nhiệm vụ</b> (được giao 5.011 — 43,94%; tự đăng ký 6.394 — 56,06%). Công việc đã hoàn thành cộng dồn 11.245; đã gửi đánh giá 10.617; đã được đánh giá 10.154 (95,64%); còn 463 nhiệm vụ chờ lãnh đạo đánh giá.</li>
+        <li><b>Cá nhân chỉ có 01–02 nhiệm vụ giảm từ 04 còn 01 người:</b> Đ/c Lê Thị Kim Quyên, Tổ 7 Trường Tiểu học Hồ Văn Cường, 02 nhiệm vụ.</li>
+        <li><b>Cá nhân có từ 40 nhiệm vụ trở lên: 11 người</b>, cao nhất là Đ/c Đỗ Thành Đạt với 161 nhiệm vụ; riêng Phòng Kinh tế, Hạ tầng và Đô thị có 4/11 người thuộc nhóm này.</li>
+        <li><b>Xếp loại Quý IV/2026 chưa chốt (0/672)</b>, hạn chốt của kỳ là 15/12/2026. Điểm KPI trung bình Quý III/2026 đạt 92,22/100.</li>
+      </ol>
+    </div>
+    <p class="footnote">Ghi chú phạm vi tính (Số liệu chốt ngày 29 tháng 11 năm 2026): hệ thống có 676 người dùng, trong đó 672 người thuộc diện đánh giá và 670 người có SPCV (99,7%). Tổng theo danh sách cá nhân ở các mục khối bên dưới là 670 người / 11.370 nhiệm vụ; lực lượng vũ trang (2 người / 41 nhiệm vụ) không cộng trùng vào tổng phường. Riêng số nhiệm vụ tập thể (1.225 nhiệm vụ, 144 chưa giao) vẫn theo báo cáo 20/11/2026, chưa có bản xuất mới.</p>
+
+    <div style="margin-top:16px">
+      <div class="panel">
+        <h3>144 nhiệm vụ tập thể chưa giao — theo đơn vị <span style="font-size:12px;color:var(--muted);font-weight:600">(theo báo cáo 20/11, chưa có bản xuất mới)</span></h3>
+        <div class="axis-row"><span>Phòng Kinh tế, HT &amp; ĐT</span><span class="bar amber"><i style="width:100%"></i></span><b class="mono">47</b></div>
+        <div class="axis-row"><span>TH Hồ Văn Cường*</span><span class="bar amber"><i style="width:100%"></i></span><b class="mono">47</b></div>
+        <div class="axis-row"><span>TH Huỳnh Văn Chính*</span><span class="bar amber"><i style="width:57%"></i></span><b class="mono">27</b></div>
+        <div class="axis-row"><span>Công an phường</span><span class="bar amber"><i style="width:32%"></i></span><b class="mono">15</b></div>
+        <div class="axis-row"><span>MN Phượng Hồng*</span><span class="bar amber"><i style="width:15%"></i></span><b class="mono">7</b></div>
+        <div class="axis-row"><span>Ủy ban MTTQ phường</span><span class="bar amber"><i style="width:4%"></i></span><b class="mono">1</b></div>
+        <p class="footnote" style="margin-top:4px">* Số chưa giao của trường được ghi tại đơn vị trường trong báo cáo; phần thống kê nhiệm vụ cá nhân của trường học ở mục Đơn vị trực thuộc đã gộp trường + các tổ.</p>
+      </div>
+          </div>
+    </details>
+  </section>
+
+  <!-- ===== PHỤ LỤC CHI TIẾT ===== -->
+  <div class="appendix-intro" id="phu-luc">
+    <h2>Phụ lục chi tiết</h2>
+    <p>Toàn bộ nội dung chi tiết của báo cáo nằm tại đây và <b>đóng sẵn</b> để trang gọn: bấm nút <b>“Mở chi tiết”</b> ở từng mục (hoặc chọn mục trong mục lục) mới xem được bảng, danh sách nhiệm vụ và nội dung đầy đủ của mục đó. Số liệu trong phụ lục giữ nguyên như báo cáo đã duyệt.</p>
+    <div class="appendix-actions">
+      <button type="button" id="openAllAppx">Mở tất cả phụ lục</button>
+      <button type="button" id="closeAllAppx">Thu gọn tất cả</button>
+    </div>
+  </div>
+
+  <!-- ===== DANH MỤC BAN THƯỜNG VỤ ===== -->
+  <section class="group" id="sec-btv" data-group="btv">
+    <div class="sec-head"><h2>II. Danh mục Ban Thường vụ Đảng ủy</h2><span class="sec-sum">Tổng 43 nội dung · 06 trục · 40 đã hoàn thành (93,0%) · 02 hoàn thành một phần · 01 chưa hoàn thành</span></div>
+    <p class="sec-desc">Danh mục sản phẩm công việc của Ban Thường vụ Đảng ủy phường Quý IV/2026 (39 nội dung gốc + 04 nội dung bổ sung ngày 10/11 là số 40–43). Tiến độ theo cột TIẾN ĐỘ của file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive (version 273), cập nhật 17:46 ngày 28/11/2026. <b>40 nội dung đã hoàn thành</b> — tăng 10 so với 30 nội dung tại ngày 27/11; 02 nội dung hoàn thành một phần (TT 14, TT 24) và 01 nội dung chưa hoàn thành (TT 29), tất cả đều có thời hạn 15/12/2026 — chưa tới hạn. Nhiệm vụ cụ thể và phần tồn đọng của từng đồng chí xem tại mục III — Nhóm 01.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>43 nội dung theo 06 trục</h3>
+        <div class="axis-row"><span>Trục 1</span><span class="bar navy"><i style="width:46%"></i></span><b class="mono">06</b></div>
+        <div class="axis-row"><span>Trục 2</span><span class="bar navy"><i style="width:62%"></i></span><b class="mono">08</b></div>
+        <div class="axis-row"><span>Trục 3</span><span class="bar navy"><i style="width:46%"></i></span><b class="mono">06</b></div>
+        <div class="axis-row"><span>Trục 4</span><span class="bar navy"><i style="width:100%"></i></span><b class="mono">13</b></div>
+        <div class="axis-row"><span>Trục 5</span><span class="bar navy"><i style="width:38%"></i></span><b class="mono">05</b></div>
+        <div class="axis-row"><span>Trục 6</span><span class="bar navy"><i style="width:38%"></i></span><b class="mono">05</b></div>
+        <div class="axis-row" style="margin-top:8px"><span>Đã hoàn thành</span><span class="bar"><i style="width:93%"></i></span><b class="mono">40/43</b></div>
+        <p class="footnote" style="margin-top:6px">40 nội dung đã hoàn thành: TT 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43. Nội dung hoàn thành một phần: TT 14 (phần đ/c Thuận đã cập nhật, còn phần đ/c Cúc), TT 24 (phần đ/c Cúc đã xong, còn phần đ/c Bình). Nội dung chưa hoàn thành: TT 29 (đ/c Cúc, chưa có tiến độ).</p>
+      </div>
+      <div class="panel" style="border-color:var(--amber-border)">
+        <h3>📌 Phân biệt hai con số dễ nhầm: 42 và 43</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px"><b style="color:var(--ink)">43 là tổng kho danh mục chung của Ban Thường vụ</b>, không phải số nhiệm vụ của riêng Bí thư. Trong kho này, phần phân công trực tiếp của đ/c Bí thư Lê Thị Kim Hồng là 07 nội dung — đã hoàn thành cả 07: TT 6, TT 7, TT 19, TT 28, TT 40, TT 41, TT 42.</p>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">Nhiệm vụ cá nhân trực tiếp của đ/c Bí thư trên phần mềm KPI là <b style="color:var(--ink)">42 nhiệm vụ</b> — một phạm vi khác, xem tại thẻ đ/c Bí thư ở mục III.</p>
+        <p style="font-size:13.5px;color:var(--muted);margin:0">Nội dung <b style="color:var(--ink)">số 43</b> trong kho BTV được giao trực tiếp cho đ/c Trần Thị Hồng Cúc phụ trách, không qua tài khoản Bí thư và không tính vào 42 nhiệm vụ cá nhân của Bí thư. TT 43 <b style="color:var(--green)">đã hoàn thành</b> (theo cập nhật 28/11/2026).</p>
+      </div>
+    </div>
+    <h3 style="margin:22px 0 4px;font-size:17px">Bóc tách theo người phụ trách — cộng dồn 43 nội dung: 40 hoàn thành · 02 một phần · 01 chưa</h3>
+    <p class="sec-desc">Bấm vào tên từng đồng chí tại mục III — Nhóm 01 để mở danh sách nhiệm vụ cụ thể và xem ngay phần tồn đọng của người đó.</p>
+    <div class="table-wrap">
+      <table class="leaders">
+        <thead><tr>
+          <th style="min-width:210px">Người phụ trách — Chức vụ</th>
+          <th class="num">Phân công</th><th class="num">Hoàn thành</th><th class="num">Hoàn thành một phần</th>
+          <th style="min-width:230px">Chưa hoàn thành — số TT trong danh mục</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td class="person"><b>Lê Thị Kim Hồng</b><span class="role">Bí thư Đảng ủy, Chủ tịch HĐND phường</span></td>
+            <td class="num" data-label="Phân công">7</td>
+            <td class="num" data-label="Hoàn thành"><b>7</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành cả 7 nội dung: TT 6, TT 7, TT 19, TT 28, TT 40, TT 41, TT 42</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Trần Thị Hồng Cúc</b><span class="role">Phó Bí thư Thường trực Đảng ủy</span></td>
+            <td class="num" data-label="Phân công">9</td>
+            <td class="num" data-label="Hoàn thành"><b>7</b></td>
+            <td class="num" data-label="Hoàn thành một phần">1 — TT 14 (phần nội dung 2, 3 của đ/c Cúc; phần đ/c Thuận đã cập nhật)</td>
+            <td data-label="Chưa hoàn thành">1 nội dung: TT 29 (chưa có tiến độ) · <span style="color:var(--muted)">Đã hoàn thành 7 nội dung: TT 15, TT 16, TT 17, TT 18, TT 25, TT 27, TT 43 — TT 43 thuộc kho danh mục Ban Thường vụ (tổng 43 nội dung), giao trực tiếp cho đ/c Cúc phụ trách, không qua tài khoản Bí thư và không tính vào 42 nhiệm vụ cá nhân của Bí thư</span></td>
+          </tr>
+          <tr>
+            <td class="person"><b>Võ Trương Bình</b><span class="role">Chủ tịch UBND phường</span></td>
+            <td class="num" data-label="Phân công">10</td>
+            <td class="num" data-label="Hoàn thành"><b>9</b></td>
+            <td class="num" data-label="Hoàn thành một phần">1 — TT 24 (phần đ/c Cúc đã xong, còn phần đ/c Bình — Nghị quyết 26, 27)</td>
+            <td data-label="Chưa hoàn thành">Không còn nội dung chưa hoàn thành hẳn · <span style="color:var(--muted)">Đã hoàn thành 9 nội dung: TT 1, TT 2, TT 3, TT 4, TT 5, TT 12, TT 13, TT 35, TT 37</span></td>
+          </tr>
+          <tr>
+            <td class="person"><b>Nguyễn Hùng Vương</b><span class="role">Chủ nhiệm Ủy ban Kiểm tra Đảng ủy</span></td>
+            <td class="num" data-label="Phân công">2</td>
+            <td class="num" data-label="Hoàn thành"><b>2</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành cả 2 nội dung: TT 10, TT 11</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Nguyễn Thị Quỳnh Như</b><span class="role">Trưởng Ban Xây dựng Đảng</span></td>
+            <td class="num" data-label="Phân công">7</td>
+            <td class="num" data-label="Hoàn thành"><b>7</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành cả 7 nội dung: TT 9, TT 20, TT 21, TT 22, TT 23, TT 26, TT 39</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Hoàng Phước Ánh</b><span class="role">Chỉ huy trưởng Ban CHQS phường</span></td>
+            <td class="num" data-label="Phân công">1</td>
+            <td class="num" data-label="Hoàn thành"><b>1</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành TT 34</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Trần Đức Thuận</b><span class="role">Trưởng Công an phường</span></td>
+            <td class="num" data-label="Phân công">2</td>
+            <td class="num" data-label="Hoàn thành"><b>2</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành cả 2 nội dung: TT 36, TT 38. Phần nội dung 1, 4 của TT 14 (tính trong phân công của đ/c Cúc) cũng đã cập nhật</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Phan Tiến Đức</b><span class="role">Phó Chủ tịch HĐND phường</span></td>
+            <td class="num" data-label="Phân công">1</td>
+            <td class="num" data-label="Hoàn thành"><b>1</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành TT 8</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Lê Thị Thu Vân</b><span class="role">Phó Chủ tịch UBND phường</span></td>
+            <td class="num" data-label="Phân công">4</td>
+            <td class="num" data-label="Hoàn thành"><b>4</b></td>
+            <td class="num" data-label="Hoàn thành một phần">—</td>
+            <td data-label="Chưa hoàn thành">Không còn — đã hoàn thành cả 4 nội dung: TT 30, TT 31, TT 32, TT 33</td>
+          </tr>
+          <tr>
+            <td class="person"><b>Tổng cộng — Danh mục Ban Thường vụ</b><span class="role">43 nội dung · 06 trục</span></td>
+            <td class="num" data-label="Phân công"><b>43</b></td>
+            <td class="num" data-label="Hoàn thành"><b>40</b></td>
+            <td class="num" data-label="Hoàn thành một phần"><b>2</b></td>
+            <td data-label="Chưa hoàn thành"><b>1</b> nội dung — hạn chung 15/12/2026 (chưa tới hạn)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bar" style="max-width:520px;margin-top:12px"><i style="width:93%"></i></div>
+    <p class="footnote">Tiến độ hoàn thành danh mục Ban Thường vụ: 40/43 nội dung = 93,0% (tăng 10 nội dung so với 30/43 tại ngày 27/11/2026). Nguồn: file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive (version 273), cập nhật 17:46 ngày 28/11/2026.</p>
+  </section>
+
+  <!-- ===== NHÓM 01 ===== -->
+  <section class="group" id="sec-nhom-01" data-group="nhom-01">
+    <div class="sec-head"><h2>III. Nhóm 01 — Lãnh đạo: nhiệm vụ cụ thể từng đồng chí</h2><span class="sec-sum">12 đồng chí · 254 nhiệm vụ · Bấm vào từng đồng chí để mở nhiệm vụ — phần tồn đọng hiện ngay đầu thẻ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Số liệu kiểm tra kỹ trên iCPV ngày 29/11/2026, tách theo nguồn (được phân công / tự đăng ký). Bấm vào tên từng đồng chí để mở ra (i) tổng nhiệm vụ cá nhân tách theo nguồn — tổng, đã hoàn thành, còn tồn, (ii) tình hình đánh giá (đã đánh giá, chờ đánh giá, bị từ chối), (iii) phần <b>tồn đọng</b> tách riêng ngay đầu thẻ để Thường trực thấy ngay còn tồn nội dung nào, và (iv) danh sách nhiệm vụ được phân công trong danh mục Ban Thường vụ kèm số TT, thời hạn và trạng thái. Tiến độ danh mục BTV theo file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive đối chiếu ngày 29/11/2026 (không đổi).</p>
+    <div class="panel" style="border-color:var(--navy)">
+      <h3>🧭 Phân tích nguồn phân công — Nhóm 01</h3>
+      <p style="font-size:14px;margin:0 0 8px">Tổng Nhóm 01: <b>254 nhiệm vụ</b> = được phân công <b>84</b> + tự đăng ký <b>170</b>. Đã hoàn thành <b>246</b> (phân công 82/84, tự đăng ký 164/170); còn tồn đọng chưa hoàn thành <b>8</b> (phân công 2, tự đăng ký 6); đã đánh giá <b>210</b>; chờ đánh giá <b>29</b>; bị từ chối <b>7</b>.</p>
+      <p style="font-size:14px;margin:0">Cả <b>84 nhiệm vụ được phân công</b> đều do <b>Đ/c Lê Thị Kim Hồng</b> giao (theo lượt giao). Đồng giao: Đ/c Trần Thị Hồng Cúc <b>12 lượt</b>, Đ/c Võ Trương Bình <b>25 lượt</b> — một nhiệm vụ có thể do 02 lãnh đạo đồng giao. Các trường hợp đồng giao nhiều nhất: Đ/c Nguyễn Thành Trung 9/9 nhiệm vụ, Đ/c Phạm Đại Phương 9/11, Đ/c Trần Đức Thuận 8/11, Đ/c Lê Thị Thu Vân 10/15.</p>
+    </div>
+    <div class="panel" style="border-color:var(--amber-border);background:var(--amber-bg)">
+      <h3 style="margin-bottom:8px">📌 Đọc đúng hai phạm vi số liệu — tránh nhầm giữa 42 và 43</h3>
+      <p style="margin:0 0 8px;font-size:14px"><b>Danh mục Ban Thường vụ (kho chung của BTV): tổng 43 nội dung, đã hoàn thành 40 nội dung (93,0%)</b> — tăng 10 so với 30 nội dung tại ngày 27/11/2026. Con số 40/43 này thuộc về cả danh mục do đồng chí Bí thư chủ trì, được ghi ngay đầu thẻ đ/c Bí thư bên dưới.</p>
+      <p style="margin:0;font-size:14px"><b>Nhiệm vụ cá nhân trên phần mềm KPI là phạm vi riêng của từng người:</b> đ/c Bí thư Lê Thị Kim Hồng có <b>42 nhiệm vụ cá nhân</b>. Nội dung <b>số 43</b> trong kho BTV được giao trực tiếp cho đ/c Trần Thị Hồng Cúc phụ trách, không qua tài khoản Bí thư và không tính vào 42 nhiệm vụ cá nhân của Bí thư. TT 43 đã hoàn thành (theo cập nhật 28/11/2026).</p>
+    </div>
+    <div class="totals-strip" style="margin-top:14px">
+      <span class="p-chip">Nhóm 01: 254 nhiệm vụ (phân công 84 · tự đăng ký 170)</span>
+      <span class="p-chip ok">✓ Đã hoàn thành: 246 (phân công 82/84 · tự đăng ký 164/170)</span>
+      <span class="p-chip warn">Tồn chưa hoàn thành: 8 (phân công 2 · tự đăng ký 6)</span>
+      <span class="p-chip">Đã đánh giá: 210</span>
+      <span class="p-chip warn">Chờ đánh giá: 29</span>
+      <span class="p-chip over">Bị từ chối: 7</span>
+    </div>
+    <div class="totals-strip">
+      <span class="p-chip">Phân công BTV cộng dồn: 43 nội dung</span>
+      <span class="p-chip ok">✓ Đã hoàn thành: 40</span>
+      <span class="p-chip warn">◐ Hoàn thành một phần: 2 (TT 14, TT 24)</span>
+      <span class="p-chip warn">Tồn đọng: 1 (TT 29)</span>
+    </div>
+
+    <details class="person-card" id="p-bi-thu">
+      <summary>
+        <span class="p-who"><b>Đ/c Lê Thị Kim Hồng</b><span class="role">Bí thư Đảng ủy, Chủ tịch HĐND phường — Đảng ủy phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 42</span><span class="p-chip">Phân công: 0</span><span class="p-chip">Tự đăng ký: 42 (HT 39 · tồn 3)</span><span class="p-chip">Đã ĐG: 34</span><span class="p-chip warn">Chờ ĐG: 5</span><span class="p-chip">Phân công BTV: 7</span><span class="p-chip ok">✓ Đã HT: 7/7</span></span>
+      </summary>
+      <div class="p-body">
+        <div class="btv-lead">⭐ <b>Danh mục Ban Thường vụ (đồng chí Bí thư chủ trì): 40/43 ĐÃ HOÀN THÀNH</b> (93,0%) · 02 hoàn thành một phần · 01 chưa hoàn thành — tăng 10 nội dung so với 30/43 tại ngày 27/11/2026. Đây là tiến độ của cả kho danh mục BTV, không phải số hoàn thành cá nhân của đ/c Bí thư.</div>
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>3 nhiệm vụ tự đăng ký chưa hoàn thành</b> (ở vị trí Bí thư Đảng ủy); <b>5 nhiệm vụ chờ đánh giá</b>. Được phân công: 0 — nhiệm vụ cá nhân trực tiếp của đồng chí Bí thư là 42, được giao = 0.</p>
+        <p class="p-meta">Đồng chí có <b>2 vị trí công tác</b>: Bí thư Đảng ủy (40 nhiệm vụ tự đăng ký) và Chủ tịch HĐND phường (2 nhiệm vụ tự đăng ký — đã hoàn thành và đã đánh giá đủ). Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>42 nhiệm vụ</b> (được phân công 0 · tự đăng ký 42: đã hoàn thành 39, còn tồn 3) — phạm vi riêng của đ/c Bí thư, tách biệt với kho 43 nội dung của Ban Thường vụ ở trên. Đã đánh giá 34 · chờ đánh giá 5 · bị từ chối 0.</p>
+        <p class="p-meta">Phần phân công trực tiếp của đ/c Bí thư trong danh mục BTV: <b>đã hoàn thành cả 07 nội dung</b> (TT 6, 7, 19, 28, 40, 41, 42) — không còn nội dung tồn đọng.</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (7)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 6</span><span>Tiếp công dân 1 tháng 1 lần, xử lý phản ánh, kiến nghị, khiếu nại, tố cáo <span style="color:var(--muted)">— đ/c Bình phối hợp xử lý</span></span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 7</span><span>Vai trò đại biểu HĐND Thành phố, tiếp xúc cử tri</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 19</span><span>Chủ trì họp Thường trực, BTV, BCH Đảng bộ <span style="color:var(--muted)">— giao đ/c Phương thực hiện</span></span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 28</span><span>Nội chính, phòng chống tham nhũng, lãng phí, tiêu cực</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 40</span><span>Tham mưu BTV 04 kế hoạch/chương trình hành động của Thành ủy</span><span class="due">Hạn: 30/11/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 41</span><span>Phương án kết thúc hoạt động, chuyển giao chức năng Trung tâm Chính trị + rà soát vị trí việc làm</span><span class="due">Hạn: 15/11/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 42</span><span>Quy định 225-QĐ/TW về kiểm tra, giám sát, kỷ luật Đảng + Quy định 221-QĐ/TW</span><span class="due">Hạn: 30/11/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-pho-bi-thu">
+      <summary>
+        <span class="p-who"><b>Đ/c Trần Thị Hồng Cúc</b><span class="role">Phó Bí thư Thường trực Đảng ủy — Đảng ủy phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 15</span><span class="p-chip">Phân công: 11 (HT 11 · tồn 0)</span><span class="p-chip">Tự đăng ký: 4 (HT 4 · tồn 0)</span><span class="p-chip">Đã ĐG: 12</span><span class="p-chip warn">Chờ ĐG: 3</span><span class="p-chip">Phân công BTV: 9</span><span class="p-chip ok">✓ Đã HT: 7</span><span class="p-chip warn">◐ Một phần: 1</span><span class="p-chip warn">Tồn: 1</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>3 nhiệm vụ được phân công đã hoàn thành, chờ lãnh đạo đánh giá.</b> Không còn nhiệm vụ chưa hoàn thành. Đã đánh giá 12 · chờ đánh giá 3 · bị từ chối 0.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>15 nhiệm vụ</b> (được phân công 11 — đã hoàn thành 11, còn tồn 0 · tự đăng ký 4 — đã hoàn thành 4, còn tồn 0). Đ/c Cúc phụ trách trực tiếp nội dung <b>TT 43</b> từ kho danh mục BTV — nội dung này <b>đã hoàn thành</b> (theo cập nhật 28/11/2026). Đ/c Cúc đã hoàn thành 7/9 nội dung được phân công trong danh mục BTV; còn TT 14 hoàn thành một phần (phần nội dung 2, 3) và TT 29 chưa hoàn thành.</p>
+        <h4>⚠ Tồn đọng — chưa hoàn thành / hoàn thành một phần (2)</h4>
+        <ul class="tasks backlog">
+          <li><span class="tt">TT 14</span><span>Chương trình Nghị quyết 57 năm 2027 + chuyển đổi số — đã tách: đ/c Cúc phụ trách nội dung (2), (3); đ/c Thuận nội dung (1), (4) <span style="color:var(--muted)">(phần đ/c Thuận đã cập nhật, còn phần đ/c Cúc)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st part">Hoàn thành một phần</span></li>
+          <li><span class="tt">TT 29</span><span>Sơ kết, tổng kết công tác xây dựng Đảng <span style="color:var(--muted)">(chưa có tiến độ)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st warn">Chưa hoàn thành</span></li>
+        </ul>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (9)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 14</span><span>Chương trình Nghị quyết 57 năm 2027 + chuyển đổi số — đã tách: đ/c Cúc phụ trách nội dung (2), (3); đ/c Thuận nội dung (1), (4) <span style="color:var(--muted)">(phần đ/c Thuận đã cập nhật, còn phần đ/c Cúc)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st part">Hoàn thành một phần</span></li>
+          <li><span class="tt">TT 15</span><span>Chỉnh lý, số hóa hồ sơ đảng viên, cán bộ</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 16</span><span>Phong trào Bình dân học vụ số <span style="color:var(--muted)">— đ/c Vân phối hợp</span></span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 17</span><span>Trang bị máy tính cho 41 khu phố</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 18</span><span>Hệ thống điều hành tác nghiệp, chữ ký số, Báo cáo số iCPV</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 25</span><span>Chỉ thị 50-CT/TW về sinh hoạt chi bộ</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 27</span><span>Dân vận, dân chủ cơ sở, dân tộc, tôn giáo, thành lập Hội quần chúng</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 29</span><span>Sơ kết, tổng kết công tác xây dựng Đảng <span style="color:var(--muted)">(chưa có tiến độ)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st warn">Chưa hoàn thành</span></li>
+          <li><span class="tt">TT 43</span><span>Ngày hội Đại đoàn kết toàn dân tộc + Tuần Văn hóa – Đại đoàn kết <span style="color:var(--muted)">— giao trực tiếp từ kho BTV xuống đ/c Cúc</span></span><span class="due">Hạn: 20/11/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-chu-tich-ubnd">
+      <summary>
+        <span class="p-who"><b>Đ/c Võ Trương Bình</b><span class="role">Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 46</span><span class="p-chip">Phân công: 13 (HT 13 · tồn 0)</span><span class="p-chip">Tự đăng ký: 33 (HT 33 · tồn 0)</span><span class="p-chip">Đã ĐG: 45</span><span class="p-chip warn">Chờ ĐG: 1</span><span class="p-chip">Phân công BTV: 10</span><span class="p-chip ok">✓ Đã HT: 9</span><span class="p-chip warn">◐ Một phần: 1</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>1 nhiệm vụ tự đăng ký chờ đánh giá</b> (tiếp nhận, giải quyết phản ánh qua Cổng thông tin 1022). Không còn nhiệm vụ chưa hoàn thành. Đã đánh giá 45 · chờ đánh giá 1 · bị từ chối 0.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>46 nhiệm vụ</b> (được phân công 13 — đã hoàn thành 13, còn tồn 0 · tự đăng ký 33 — đã hoàn thành 33, còn tồn 0). Đ/c Bình đã hoàn thành 09/10 nội dung danh mục BTV được phân công; không còn nội dung chưa hoàn thành hẳn, còn 01 nội dung hoàn thành một phần (TT 24 — còn phần Nghị quyết 26, 27).</p>
+        <h4>◐ Hoàn thành một phần (1)</h4>
+        <ul class="tasks backlog">
+          <li><span class="tt">TT 24</span><span>Cụ thể hóa văn bản cấp trên — phần đ/c Bình (NQ 26, NQ 27) chưa cập nhật <span style="color:var(--muted)">(phần đ/c Cúc đã xong)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st part">Hoàn thành một phần</span></li>
+        </ul>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (10)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 1</span><span>Giải ngân vốn đầu tư công 2026 đạt chỉ tiêu Thành phố</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 2</span><span>Dự toán thu, chi ngân sách, chỉ tiêu tài chính – ngân sách</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 3</span><span>Phối hợp Sở ngành khảo sát quy hoạch, mở rộng đường Âu Cơ, trồng cây xanh</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 4</span><span>Khởi công công trình vốn bổ sung có mục tiêu 2026, duy tu đường, hẻm</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 5</span><span>Quản lý tài sản công, đất đai, trật tự xây dựng, đô thị, môi trường</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 12</span><span>Cải cách hành chính, xây dựng trạm công dân số</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 13</span><span>Chỉ thị 22-CT/TU về thi hành Luật Phát triển đô thị</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 24</span><span>Cụ thể hóa văn bản cấp trên — phần đ/c Bình (NQ 26, NQ 27) chưa cập nhật <span style="color:var(--muted)">(phần đ/c Cúc đã xong)</span></span><span class="due">Hạn: 15/12/2026</span><span class="st part">Hoàn thành một phần</span></li>
+          <li><span class="tt">TT 35</span><span>Bảo đảm an ninh chính trị, trật tự an toàn xã hội, phòng chống tội phạm</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 37</span><span>Không xảy ra cháy, nổ, nhất là tại chung cư</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-chu-tich-mttq">
+      <summary>
+        <span class="p-who"><b>Đ/c Hoàng Quốc Liêm</b><span class="role">Ủy viên BTV Đảng ủy, Chủ tịch Ủy ban MTTQ Việt Nam phường — Ủy ban MTTQ Việt Nam phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 13</span><span class="p-chip">Phân công: 2 (HT 2 · tồn 0)</span><span class="p-chip">Tự đăng ký: 11 (HT 11 · tồn 0)</span><span class="p-chip">Đã ĐG: 12</span><span class="p-chip warn">Chờ ĐG: 1</span><span class="p-chip">Phân công BTV trực tiếp: 0</span><span class="p-chip ok">Phối hợp: TT 8 (nội dung 3) — đã hoàn thành</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>1 nhiệm vụ được phân công chờ đánh giá.</b> 1/2 nhiệm vụ được phân công do Đ/c Lê Thị Kim Hồng và Đ/c Trần Thị Hồng Cúc đồng giao. Không còn nhiệm vụ chưa hoàn thành. Đã đánh giá 12 · chờ đánh giá 1 · bị từ chối 0.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>13 nhiệm vụ</b> (được phân công 2 — đã hoàn thành 2, còn tồn 0 · tự đăng ký 11 — đã hoàn thành 11, còn tồn 0).</p>
+        <h4>Danh mục Ban Thường vụ</h4>
+        <p class="p-meta">Đ/c Liêm <b>chưa có nội dung phân công trực tiếp</b> trong danh mục BTV; tham gia phối hợp nội dung (3) — tiếp xúc cử tri — của TT 8 (thuộc phân công của đ/c Phan Tiến Đức). TT 8 <b>đã hoàn thành</b> (theo cập nhật 28/11/2026). Không có nội dung tồn đọng thuộc phân công trực tiếp.</p>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-chu-nhiem-ubkt">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Hùng Vương</b><span class="role">Ủy viên BTV Đảng ủy, Chủ nhiệm Ủy ban Kiểm tra Đảng ủy — Ủy ban Kiểm tra Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 15</span><span class="p-chip">Phân công: 3 (HT 3 · tồn 0)</span><span class="p-chip">Tự đăng ký: 12 (HT 12 · tồn 0)</span><span class="p-chip ok">Đã ĐG: 15/15</span><span class="p-chip">Phân công BTV: 2</span><span class="p-chip ok">✓ Đã HT: 2/2</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>15 nhiệm vụ</b> (được phân công 3 — đã hoàn thành 3, còn tồn 0 · tự đăng ký 12 — đã hoàn thành 12, còn tồn 0). Đã đánh giá đủ 15/15, chờ đánh giá 0, bị từ chối 0 — <b>không còn tồn đọng</b>. Đ/c Vương đã hoàn thành cả 02 nội dung danh mục BTV được phân công (TT 10, TT 11).</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (2)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 10</span><span>Kiểm tra, giám sát theo chương trình 2026 + xây dựng chương trình 2027</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 11</span><span>Quy định 212-QĐ/TW + Quy định 1312-QĐ/TU</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-truong-ban-xdd">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Thị Quỳnh Như</b><span class="role">Ủy viên BTV Đảng ủy, Trưởng Ban Xây dựng Đảng — Ban Xây dựng Đảng Đảng ủy</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 18</span><span class="p-chip">Phân công: 8 (HT 8 · tồn 0)</span><span class="p-chip">Tự đăng ký: 10 (HT 9 · tồn 1)</span><span class="p-chip">Đã ĐG: 15</span><span class="p-chip warn">Chờ ĐG: 2</span><span class="p-chip">Phân công BTV: 7</span><span class="p-chip ok">✓ Đã HT: 7/7</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>01 nhiệm vụ tự đăng ký đề xuất xóa đang chờ duyệt</b> (“Tham mưu thực hiện công tác Đảng viên…” — Quý IV/2026 không phát sinh hồ sơ công nhận đảng viên chính thức, cấp thẻ đảng viên); <b>02 nhiệm vụ tự đăng ký chờ đánh giá</b>. Phần được phân công đã hoàn thành và được đánh giá đủ 8/8. Đã đánh giá 15 · chờ đánh giá 2 · bị từ chối 0.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>18 nhiệm vụ</b> (được phân công 8 — đã hoàn thành 8, còn tồn 0 · tự đăng ký 10 — đã hoàn thành 9, còn tồn 1). Đ/c Như đã hoàn thành cả 7/7 nội dung danh mục BTV được phân công (TT 9, 20, 21, 22, 23, 26, 39).</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (7)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 9</span><span>Rà soát Quy chế làm việc Đảng ủy, phân công UVBTV/UVBCH</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 20</span><span>Rà soát, kiện toàn nhân sự, kiểm điểm, phân tích chất lượng TCD, đảng viên 2026</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 21</span><span>Chỉ thị 07-CT/TW học tập Hồ Chí Minh + Không gian văn hóa Hồ Chí Minh</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 22</span><span>Trao Huy hiệu Đảng đợt 07/11, thăm tặng quà đảng viên khó khăn</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 23</span><span>Tạo nguồn, kết nạp đảng viên mới đạt chỉ tiêu</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 26</span><span>Đánh giá KPI đơn vị, 100% cán bộ đúng tiến độ</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 39</span><span>Phê duyệt hồ sơ CBCCVC trên phân hệ cơ sở dữ liệu cán bộ</span><span class="due">Hạn: 09/11/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-chi-huy-chqs">
+      <summary>
+        <span class="p-who"><b>Đ/c Hoàng Phước Ánh</b><span class="role">Ủy viên BTV Đảng ủy, Chỉ huy trưởng Ban CHQS phường — Ban CHQS phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 9</span><span class="p-chip">Phân công: 0</span><span class="p-chip">Tự đăng ký: 9 (HT 7 · tồn 2)</span><span class="p-chip">Đã ĐG: 4</span><span class="p-chip warn">Chờ ĐG: 1</span><span class="p-chip over">Từ chối: 2</span><span class="p-chip">Phân công BTV: 1</span><span class="p-chip ok">✓ Đã HT: 1/1</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>2 nhiệm vụ tự đăng ký chưa hoàn thành:</b> rà soát nguồn công dân độ tuổi nghĩa vụ quân sự, đăng ký nghĩa vụ quân sự năm 2027 (hạn 20/11/2026) và nhiệm vụ của Ban Chỉ huy quân sự phường (hạn 25/12/2026). Ngoài ra: <b>2 nhiệm vụ bị từ chối</b>, <b>1 nhiệm vụ chờ đánh giá</b>. Đã đánh giá 4 · chờ đánh giá 1 · bị từ chối 2.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>9 nhiệm vụ</b> (được phân công 0 · tự đăng ký 9 — đã hoàn thành 7, còn tồn 2). Nội dung BTV duy nhất được phân công (TT 34) đã hoàn thành.</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (1)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 34</span><span>Quốc phòng, quân sự địa phương: tuyển quân 2027, GDQP-AN, hoạt động 22/12</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-truong-cong-an">
+      <summary>
+        <span class="p-who"><b>Đ/c Trần Đức Thuận</b><span class="role">Ủy viên BTV Đảng ủy, Trưởng Công an phường — Công an phường Tân Phú</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 32</span><span class="p-chip">Phân công: 11 (HT 10 · tồn 1)</span><span class="p-chip">Tự đăng ký: 21 (HT 21 · tồn 0)</span><span class="p-chip">Đã ĐG: 12</span><span class="p-chip over">Chờ ĐG: 15</span><span class="p-chip over">Từ chối: 4</span><span class="p-chip">Phân công BTV: 2</span><span class="p-chip ok">✓ Đã HT: 2/2</span><span class="p-chip ok">TT 14 (phần 1, 4): đã cập nhật</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026) — lớn nhất Nhóm 01</h4>
+        <p class="p-meta"><b>15 nhiệm vụ chờ đánh giá</b> (1 phân công + 14 tự đăng ký); <b>4 nhiệm vụ bị từ chối</b> (3 phân công + 1 tự đăng ký); <b>1 nhiệm vụ được phân công chưa hoàn thành</b>. 8/11 nhiệm vụ được phân công do Đ/c Lê Thị Kim Hồng và Đ/c Võ Trương Bình đồng giao. Đã đánh giá 12 · chờ đánh giá 15 · bị từ chối 4.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>32 nhiệm vụ</b> (được phân công 11 — đã hoàn thành 10, còn tồn 1 · tự đăng ký 21 — đã hoàn thành 21, còn tồn 0). Đ/c Thuận đã hoàn thành cả 02 nội dung phân công trực tiếp trong danh mục BTV (TT 36, TT 38); phần nội dung (1), (4) của TT 14 đã tách do đ/c Thuận phụ trách cũng đã cập nhật — TT 14 còn phần của đ/c Cúc nên đang ở trạng thái hoàn thành một phần.</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (2)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 36</span><span>Chỉ tiêu phòng, chống ma túy theo NQ 22-NQ/ĐU</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 38</span><span>Bảo vệ bí mật nhà nước, an toàn thông tin, không gian mạng</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-pho-ct-ubnd-van">
+      <summary>
+        <span class="p-who"><b>Đ/c Lê Thị Thu Vân</b><span class="role">Ủy viên BTV Đảng ủy, Phó Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 16</span><span class="p-chip">Phân công: 15 (HT 15 · tồn 0)</span><span class="p-chip">Tự đăng ký: 1 (HT 1 · tồn 0)</span><span class="p-chip">Đã ĐG: 15</span><span class="p-chip warn">Chờ ĐG: 1</span><span class="p-chip">Phân công BTV: 4</span><span class="p-chip ok">✓ Đã HT: 4/4</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>1 nhiệm vụ được phân công chờ đánh giá.</b> Đồng giao: 8 nhiệm vụ với Đ/c Võ Trương Bình, 2 nhiệm vụ với Đ/c Trần Thị Hồng Cúc (tổng đồng giao 10/15 nhiệm vụ được phân công). Không còn nhiệm vụ chưa hoàn thành. Đã đánh giá 15 · chờ đánh giá 1 · bị từ chối 0.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>16 nhiệm vụ</b> (được phân công 15 — đã hoàn thành 15, còn tồn 0 · tự đăng ký 1 — đã hoàn thành 1, còn tồn 0). Đ/c Vân đã hoàn thành cả 04 nội dung BTV được phân công; nội dung phối hợp TT 16 (Phong trào Bình dân học vụ số, thuộc phân công của đ/c Cúc) cũng đã hoàn thành.</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (4)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 30</span><span>Khám sức khỏe toàn dân, sổ sức khỏe điện tử</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 31</span><span>An sinh xã hội, chăm lo người có công, chuẩn bị Tết Đinh Mùi 2027</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 32</span><span>Giảm nghèo, việc làm, BHXH, BHYT</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 33</span><span>Phát triển văn hóa theo NQ 80-NQ/TW</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-pho-ct-hdnd">
+      <summary>
+        <span class="p-who"><b>Đ/c Phan Tiến Đức</b><span class="role">Phó Chủ tịch HĐND phường — Hội đồng nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 6</span><span class="p-chip">Phân công: 1 (HT 1 · tồn 0)</span><span class="p-chip">Tự đăng ký: 5 (HT 5 · tồn 0)</span><span class="p-chip ok">Đã ĐG: 6/6</span><span class="p-chip">Phân công BTV: 1</span><span class="p-chip ok">✓ Đã HT: 1/1 (TT 8)</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>6 nhiệm vụ</b> (được phân công 1 — đã hoàn thành 1, còn tồn 0 · tự đăng ký 5 — đã hoàn thành 5, còn tồn 0). <b>Đã hoàn thành và đã được đánh giá đầy đủ 6/6 nhiệm vụ</b> — chờ đánh giá 0, bị từ chối 0, không còn tồn đọng.</p>
+        <p class="p-meta">Nội dung BTV duy nhất được phân công (TT 8) đã hoàn thành.</p>
+        <h4>Toàn bộ nhiệm vụ được phân công trong danh mục BTV (1)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 8</span><span>Hoạt động HĐND phường 2026: kỳ họp cuối năm, họp Thường trực, tiếp xúc cử tri, giám sát, tổng kết</span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-pho-ct-ubnd-trung">
+      <summary>
+        <span class="p-who"><b>Đ/c Nguyễn Thành Trung</b><span class="role">Phó Chủ tịch UBND phường — Ủy ban nhân dân phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 9</span><span class="p-chip">Phân công: 9 (HT 9 · tồn 0)</span><span class="p-chip">Tự đăng ký: 0</span><span class="p-chip ok">Đã ĐG: 9/9</span><span class="p-chip">Phân công BTV trực tiếp: 0</span></span>
+      </summary>
+      <div class="p-body">
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>9 nhiệm vụ</b> (được phân công 9 — đã hoàn thành 9, còn tồn 0 · tự đăng ký 0). <b>Cả 9 nhiệm vụ đều do Đ/c Lê Thị Kim Hồng và Đ/c Võ Trương Bình đồng giao</b>; không có nhiệm vụ tự đăng ký. Đã đánh giá đủ 9/9 — không còn tồn đọng.</p>
+        <h4>Danh mục Ban Thường vụ</h4>
+        <p class="p-meta">Đ/c Trung <b>chưa có nội dung phân công trực tiếp</b> trong danh mục BTV — không có nội dung tồn đọng thuộc phân công trực tiếp.</p>
+      </div>
+    </details>
+
+    <details class="person-card" id="p-chanh-vp">
+      <summary>
+        <span class="p-who"><b>Đ/c Phạm Đại Phương</b><span class="role">Chánh Văn phòng Đảng ủy — Văn phòng Đảng ủy phường</span></span>
+        <span class="p-chips"><span class="p-chip">NV cá nhân: 33</span><span class="p-chip">Phân công: 11 (HT 10 · tồn 1)</span><span class="p-chip">Tự đăng ký: 22 (HT 22 · tồn 0)</span><span class="p-chip">Đã ĐG: 31</span><span class="p-chip over">Từ chối: 1</span><span class="p-chip">Được giao thực hiện: 2</span><span class="p-chip ok">✓ Đã HT: 2 (TT 19, TT 28)</span></span>
+      </summary>
+      <div class="p-body">
+        <h4>⚠ Tồn đọng (iCPV, 29/11/2026)</h4>
+        <p class="p-meta"><b>1 nhiệm vụ được phân công bị từ chối</b>; <b>1 nhiệm vụ được phân công chưa hoàn thành</b> (chờ xác nhận — Kế hoạch 100 ngày chuyển đổi số). 9/11 nhiệm vụ được phân công do Đ/c Lê Thị Kim Hồng và Đ/c Trần Thị Hồng Cúc đồng giao. Đã đánh giá 31 · chờ đánh giá 0 · bị từ chối 1.</p>
+        <p class="p-meta">Tổng nhiệm vụ cá nhân trên phần mềm KPI: <b>33 nhiệm vụ</b> (được phân công 11 — đã hoàn thành 10, còn tồn 1 · tự đăng ký 22 — đã hoàn thành 22, còn tồn 0). Đ/c Phương được giao thực hiện 02 nội dung thuộc phân công của đ/c Bí thư trong danh mục BTV — đã hoàn thành cả 02 nội dung (TT 19, TT 28).</p>
+        <h4>Toàn bộ nội dung được giao thực hiện trong danh mục BTV (2)</h4>
+        <ul class="tasks">
+          <li><span class="tt">TT 19</span><span>Chủ trì họp Thường trực, BTV, BCH Đảng bộ <span style="color:var(--muted)">— thuộc phân công của đ/c Bí thư, giao đ/c Phương thực hiện</span></span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+          <li><span class="tt">TT 28</span><span>Nội chính, phòng chống tham nhũng, lãng phí, tiêu cực <span style="color:var(--muted)">— thuộc phân công của đ/c Bí thư</span></span><span class="due">Hạn: 15/12/2026</span><span class="st ok">Đã hoàn thành</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <p class="footnote">Cộng kiểm chứng Nhóm 01 (iCPV, Số liệu chốt ngày 29 tháng 11 năm 2026): tổng nhiệm vụ cá nhân 42 + 15 + 46 + 13 + 15 + 18 + 9 + 32 + 16 + 6 + 9 + 33 = <b>254 nhiệm vụ</b> (được phân công 84 + tự đăng ký 170); đã hoàn thành 246; còn tồn chưa hoàn thành 8; đã đánh giá 210; chờ đánh giá 29; bị từ chối 7. Thứ tự thẻ theo Phụ lục 01: Đ/c Lê Thị Thu Vân (Ủy viên Ban Thường vụ) đứng trước Đ/c Phan Tiến Đức. Cộng kiểm chứng danh mục BTV: phân công theo người phụ trách 7 + 9 + 10 + 2 + 7 + 1 + 2 + 1 + 4 = <b>43 nội dung</b>; đã hoàn thành <b>40 nội dung</b>; hoàn thành một phần 02 (TT 14, TT 24); chưa hoàn thành <b>01 nội dung</b> (TT 29). Nguồn tiến độ BTV: file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive đối chiếu ngày 29/11/2026 (không đổi).</p>
+  </section>
+
+  <!-- ===== KHỐI ĐẢNG ===== -->
+  <section class="group" id="sec-khoi-dang" data-group="khoi-dang">
+    <div class="sec-head"><h2>IV. Khối Đảng</h2><span class="sec-sum">5 đơn vị gốc · 20 người · 329 nhiệm vụ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Các cơ quan tham mưu, giúp việc Đảng ủy và Trung tâm Chính trị. Chỉ thống kê tổng theo đơn vị + mức lưu ý.</p>
+    <div class="cards">
+      <article class="unit" id="u-dang-uy" data-name="Đảng ủy phường Tân Phú Bí thư Phó Bí thư" data-alert="yellow">
+        <h3>Đảng ủy phường Tân Phú</h3>
+        <span class="badge amber">🟡 Lưu ý — lãnh đạo thuộc Nhóm 01</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">2</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">2/2</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">57</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Đ/c Lê Thị Kim Hồng có 42 nhiệm vụ và Đ/c Trần Thị Hồng Cúc có 15 nhiệm vụ — xem chi tiết tại Nhóm 01.</p>
+      </article>
+      <article class="unit" id="u-ban-xdd" data-name="Ban Xây dựng Đảng Đảng ủy" data-alert="green">
+        <h3>Ban Xây dựng Đảng Đảng ủy</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">72</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đơn vị đã nhập danh mục. Không có cá nhân chỉ 01–02 nhiệm vụ.</p>
+      </article>
+      <article class="unit" id="u-vp-dang-uy" data-name="Văn phòng Đảng ủy Phạm Đại Phương" data-alert="yellow">
+        <h3>Văn phòng Đảng ủy</h3>
+        <span class="badge amber">🟡 Lưu ý — 01 cá nhân ≥30 nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">120</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Chánh Văn phòng Đ/c Phạm Đại Phương có 33 nhiệm vụ — xem chi tiết tại Nhóm 01.</p>
+      </article>
+      <article class="unit" id="u-ubkt" data-name="Ủy ban Kiểm tra Đảng ủy UBKT" data-alert="green">
+        <h3>Ủy ban Kiểm tra Đảng ủy</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">5</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">5/5</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">57</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đơn vị đã nhập danh mục. (Phụ lục 2 báo cáo 20/11 ghi 58 nhiệm vụ; bản xuất 25/11 ghi 57.)</p>
+      </article>
+      <article class="unit" id="u-tt-chinh-tri" data-name="Trung tâm Chính trị phường" data-alert="green">
+        <h3>Trung tâm Chính trị phường</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">3</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">3/3</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">23</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đơn vị đã nhập danh mục. Không có cá nhân chỉ 01–02 nhiệm vụ.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== KHỐI HĐND ===== -->
+  <section class="group" id="sec-khoi-hdnd" data-group="khoi-hdnd">
+    <div class="sec-head"><h2>V. Khối HĐND</h2><span class="sec-sum">3 đơn vị · 2 người · 36 nhiệm vụ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Trường hợp cá nhân chưa có SPCV trước đây đã được xử lý bằng cách chuyển sang nhóm không thuộc diện đánh giá. Khối còn tồn tại duy nhất: cả 02 ban HĐND đều chưa nhập danh mục đơn vị — cần Thường trực HĐND chỉ đạo hoàn thiện.</p>
+    <div class="cards">
+      <article class="unit" id="u-hdnd" data-name="Hội đồng nhân dân phường HĐND Phan Tiến Đức" data-alert="green">
+        <h3>Hội đồng nhân dân phường</h3>
+        <span class="badge green">🟢 Có SPCV đầy đủ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">6</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Phó Chủ tịch HĐND Phan Tiến Đức — 6 nhiệm vụ, xem chi tiết tại Nhóm 01. Đơn vị đã nhập danh mục.</p>
+      </article>
+      <article class="unit" id="u-ban-ktns" data-name="Ban Kinh tế Ngân sách HĐND Lê Hồ Ngọc Dung" data-alert="red">
+        <h3>Ban Kinh tế – Ngân sách HĐND</h3>
+        <span class="badge red">🔴 Chưa nhập danh mục đơn vị</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">30</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note red">Cá nhân đã có SPCV (Phó Trưởng ban Lê Hồ Ngọc Dung, 30 nhiệm vụ) nhưng <b>đơn vị chưa nhập Danh mục sản phẩm công việc</b> vào kỳ hiện tại — cần hoàn thiện và gửi duyệt đúng quy trình.</p>
+      </article>
+      <article class="unit" id="u-ban-vhxh" data-name="Ban Văn hóa Xã hội HĐND Đào Thanh Quang chuyển nhóm không đánh giá chưa nhập danh mục" data-alert="red">
+        <h3>Ban Văn hóa – Xã hội HĐND</h3>
+        <span class="badge red">🔴 Chưa nhập danh mục — trường hợp cá nhân đã chuyển nhóm không đánh giá</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">0</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">0</div><div class="l">Thuộc diện đánh giá</div></div><div class="u-stat"><div class="n">0</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">0</div><div class="l">Nhiệm vụ</div></div></div>
+        <div class="bar red"><i style="width:0%"></i></div>
+        <p class="u-note amber"><b>Đã xử lý phần cá nhân:</b> đ/c Đào Thanh Quang, Phó Ban Văn hóa – Xã hội HĐND (đang học Cao cấp lý luận chính trị hệ tập trung) đã được chuyển sang nhóm đối tượng <b>không thuộc diện đánh giá Quý IV/2026</b> — trong diện đánh giá không còn trường hợp thiếu SPCV. Đơn vị vẫn <b>chưa nhập Danh mục sản phẩm công việc</b> vào kỳ hiện tại, cần hoàn thiện và gửi duyệt đúng quy trình.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== KHỐI MTTQ ===== -->
+  <section class="group" id="sec-khoi-mttq" data-group="khoi-mttq">
+    <div class="sec-head"><h2>VI. Khối MTTQ</h2><span class="sec-sum">1 đơn vị · 10 người · 174 nhiệm vụ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <div class="cards">
+      <article class="unit" id="u-mttq" data-name="Ủy ban Mặt trận Tổ quốc Việt Nam MTTQ phường Lê Kim Lan Nguyễn Thị Ngọc Trang" data-alert="yellow">
+        <h3>Ủy ban MTTQ Việt Nam phường Tân Phú</h3>
+        <span class="badge amber">🟡 Lưu ý — 01 nhiệm vụ chưa giao · 02 cá nhân ≥30</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">10</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">10/10</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">174</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber">Còn <b>01 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11. Hai cá nhân có số nhiệm vụ cao trong nhóm: Lê Kim Lan — 36 nhiệm vụ; Nguyễn Thị Ngọc Trang, Phó Chủ tịch — 35 nhiệm vụ. Chủ tịch Ủy ban MTTQ Hoàng Quốc Liêm xem tại Nhóm 01.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== KHỐI UBND ===== -->
+  <section class="group" id="sec-khoi-ubnd" data-group="khoi-ubnd">
+    <div class="sec-head"><h2>VII. Khối UBND phường — ① Cơ quan chuyên môn, tổ chức hành chính</h2><span class="sec-sum">7 đơn vị gốc · 88 người · 1.665 nhiệm vụ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Chỉ thống kê tổng theo đơn vị + mức lưu ý. Toàn phường chỉ còn 01 cá nhân có 01–02 nhiệm vụ (ở khối trường học); khối này tập trung các cá nhân có số nhiệm vụ cao nhất — 11 cá nhân toàn phường có từ 40 nhiệm vụ trở lên, cao nhất 161 nhiệm vụ, riêng Phòng Kinh tế, Hạ tầng và Đô thị có 4/11 người thuộc nhóm này.</p>
+    <div class="cards">
+      <article class="unit" id="u-ubnd" data-name="Ủy ban nhân dân phường UBND Võ Trương Bình" data-alert="yellow">
+        <h3>Ủy ban nhân dân phường</h3>
+        <span class="badge amber">🟡 Lưu ý — lãnh đạo thuộc Nhóm 01</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">3</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">3/3</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">71</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Chủ tịch UBND Đ/c Võ Trương Bình có 46 nhiệm vụ; hai Phó Chủ tịch Đ/c Lê Thị Thu Vân (16) và Đ/c Nguyễn Thành Trung (9) — xem chi tiết tại Nhóm 01.</p>
+      </article>
+      <article class="unit" id="u-vp-hdnd-ubnd" data-name="Văn phòng HĐND và UBND Đặng Hoàng Ân Trần Thị Bích Liễu Võ Thị Như Trang Xương Thị Kim Dung" data-alert="yellow">
+        <h3>Văn phòng HĐND và UBND</h3>
+        <span class="badge amber">🟡 Lưu ý — 01 cá nhân 77 NV</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">18</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">18/18</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">303</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber">Các trường hợp cá nhân chỉ có 02 nhiệm vụ tại đơn vị đã được khắc phục — toàn phường chỉ còn 01 cá nhân có 01–02 nhiệm vụ (tại khối trường học). Ngược lại, <b>Đặng Hoàng Ân, Chánh Văn phòng, có 77 nhiệm vụ</b> — cần rà soát chống trùng lặp, chia nhỏ.</p>
+      </article>
+      <article class="unit" id="u-phong-ktht" data-name="Phòng Kinh tế Hạ tầng Đô thị Đỗ Thành Đạt Nguyễn Huy Hoàng" data-alert="yellow">
+        <h3>Phòng Kinh tế, Hạ tầng và Đô thị</h3>
+        <span class="badge amber">🟡 Lưu ý — 47 NV chưa giao · cá nhân cao nhất phường</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">26</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">26/26</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">683</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber">Còn <b>47 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11 (nhiều nhất cùng TH Hồ Văn Cường; chưa có bản xuất mới). Cá nhân cao nhất toàn phường: <b>Đ/c Đỗ Thành Đạt — 161 nhiệm vụ</b>. Phòng có <b>4/11 cá nhân thuộc nhóm từ 40 nhiệm vụ trở lên</b> của toàn phường — ưu tiên rà soát trùng lặp.</p>
+      </article>
+      <article class="unit" id="u-phong-vhxh" data-name="Phòng Văn hóa Xã hội Phí Thị Ngọc Yến" data-alert="yellow">
+        <h3>Phòng Văn hóa – Xã hội</h3>
+        <span class="badge amber">🟡 Lưu ý — Trưởng phòng 43 nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">14</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">14/14</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">329</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Trưởng phòng Phí Thị Ngọc Yến có 43 nhiệm vụ (thuộc nhóm ≥40 toàn phường). (Phụ lục 4 báo cáo 20/11 ghi 216 nhiệm vụ; bản xuất 25/11 ghi 219.)</p>
+      </article>
+      <article class="unit" id="u-tt-hanh-chinh-cong" data-name="Trung tâm Hành chính công" data-alert="green">
+        <h3>Trung tâm Hành chính công</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">7</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">7/7</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">76</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đã nhập danh mục, 100% cá nhân có SPCV, không có trường hợp 01–02 nhiệm vụ.</p>
+      </article>
+      <article class="unit" id="u-tt-cung-ung" data-name="Trung tâm cung ứng dịch vụ công" data-alert="green">
+        <h3>Trung tâm cung ứng dịch vụ công</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">9</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">9/9</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">106</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đã nhập danh mục, 100% cá nhân có SPCV.</p>
+      </article>
+      <article class="unit" id="u-bqlda" data-name="Ban Quản lý dự án đầu tư xây dựng BQLDA" data-alert="green">
+        <h3>Ban Quản lý dự án đầu tư xây dựng</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">11</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">11/11</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">97</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đã nhập danh mục, 100% cá nhân có SPCV. Bình quân nhiệm vụ/người thấp nhất khối (8,8) nhưng không có trường hợp 01–02 nhiệm vụ.</p>
+      </article>
+      
+    </div>
+  </section>
+
+  <!-- ===== TRƯỜNG HỌC ===== -->
+  <section class="group" id="sec-truong-hoc" data-group="truong-hoc">
+    <div class="sec-head"><h2>VIII. Khối UBND phường — ② Trường học và đơn vị sự nghiệp công lập</h2><span class="sec-sum">548 người · 9.125 nhiệm vụ — 6 trường: 519 người / 8.798 nhiệm vụ · Trạm Y tế: 29 người / 327 nhiệm vụ · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Nhóm này thuộc khối UBND phường, gồm 06 trường học và Trạm Y tế phường (đơn vị sự nghiệp công lập). Mỗi trường hiển thị thống kê gộp của trường và các tổ trực thuộc. Bấm “Xem chi tiết từng tổ” để mở bảng con của từng tổ (số người / số nhiệm vụ cộng từ file Excel phần mềm ngày 29/11/2026). Tổng theo danh sách cá nhân toàn phường: 670 người / 11.370 nhiệm vụ.</p>
+    <div class="cards">
+      <article class="unit" id="u-th-huynh-van-chinh" data-name="Trường Tiểu học Huỳnh Văn Chính Phạm Mộng Tuyền Trần Thị Hồng Thắm Nguyễn Thị Băng Tâm" data-alert="yellow">
+        <h3>Trường Tiểu học Huỳnh Văn Chính <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 6 tổ)</span></h3>
+        <span class="badge amber">🟡 Lưu ý — 27 NV chưa giao (20/11)</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">127</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">127/127</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">1.997</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber"><b>Đã khắc phục:</b> Phạm Mộng Tuyền tăng từ 01 lên 18 nhiệm vụ, Trần Thị Hồng Thắm tăng từ 01 lên 10 nhiệm vụ (Tổ chuyên môn 4); trường hợp cá nhân 02 nhiệm vụ tại trường cũng đã khắc phục — toàn phường chỉ còn 01 cá nhân có 01–02 nhiệm vụ (tại TH Hồ Văn Cường). Trường còn <b>27 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11.</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu, văn phòng trường)</td><td class="num">4</td><td class="num">67</td></tr>
+          <tr><td>Tổ chuyên môn 1</td><td class="num">15</td><td class="num">228</td></tr>
+          <tr><td>Tổ chuyên môn 2</td><td class="num">23</td><td class="num">357</td></tr>
+          <tr><td>Tổ chuyên môn 3</td><td class="num">24</td><td class="num">339</td></tr>
+          <tr><td>Tổ chuyên môn 4</td><td class="num">27</td><td class="num">450</td></tr>
+          <tr><td>Tổ chuyên môn 5</td><td class="num">26</td><td class="num">446</td></tr>
+          <tr><td>Tổ văn phòng</td><td class="num">8</td><td class="num">110</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-thcs-nguyen-trai" data-name="Trường THCS Nguyễn Trãi Lê Minh Công" data-alert="yellow">
+        <h3>Trường THCS Nguyễn Trãi <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 9 tổ)</span></h3>
+        <span class="badge amber">🟡 Lưu ý — 05 cá nhân ≥30 nhiệm vụ</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">115</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">115/115</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">1.996</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Tổng nhiệm vụ của trường ở mức cao của khối trường học (1.996 nhiệm vụ, chỉ sau Trường Tiểu học Huỳnh Văn Chính — 1.997 nhiệm vụ). 05 cá nhân từ 30 nhiệm vụ trở lên, trong đó Hiệu trưởng Lê Minh Công có 44 nhiệm vụ. Không có cá nhân 01–02 nhiệm vụ.</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu)</td><td class="num">3</td><td class="num">112</td></tr>
+          <tr><td>Tổ Toán</td><td class="num">18</td><td class="num">369</td></tr>
+          <tr><td>Tổ KHTN</td><td class="num">18</td><td class="num">283</td></tr>
+          <tr><td>Tổ Ngữ văn</td><td class="num">18</td><td class="num">238</td></tr>
+          <tr><td>Tổ Tiếng Anh</td><td class="num">13</td><td class="num">207</td></tr>
+          <tr><td>Tổ Công nghệ – Tin học</td><td class="num">9</td><td class="num">202</td></tr>
+          <tr><td>Tổ GDTC – Nghệ thuật</td><td class="num">10</td><td class="num">189</td></tr>
+          <tr><td>Tổ LSĐL</td><td class="num">11</td><td class="num">167</td></tr>
+          <tr><td>Tổ Văn phòng</td><td class="num">9</td><td class="num">121</td></tr>
+          <tr><td>Tổ GDCD – GDĐP – HĐTN,HN</td><td class="num">6</td><td class="num">108</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-thcs-hoang-dieu" data-name="Trường THCS Hoàng Diệu" data-alert="yellow">
+        <h3>Trường THCS Hoàng Diệu <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 7 tổ)</span></h3>
+        <span class="badge amber">🟡 Lưu ý — 02 cá nhân ≥30 ở trường</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">78</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">78/78</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">1.786</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Bình quân nhiệm vụ/người cao (22,9). Hai cá nhân từ 30 nhiệm vụ trở lên thuộc Ban giám hiệu/trường. Không có cá nhân 01–02 nhiệm vụ. (Thay đổi so với 20/11: Tổ SĐCD tăng từ 252 lên 254 nhiệm vụ.)</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu)</td><td class="num">3</td><td class="num">99</td></tr>
+          <tr><td>Tổ Toán Tin</td><td class="num">16</td><td class="num">382</td></tr>
+          <tr><td>Tổ KHTN</td><td class="num">11</td><td class="num">268</td></tr>
+          <tr><td>Tổ Ngữ văn</td><td class="num">13</td><td class="num">264</td></tr>
+          <tr><td>Tổ SĐCD</td><td class="num">11</td><td class="num">254</td></tr>
+          <tr><td>Tổ VTM.CN</td><td class="num">10</td><td class="num">219</td></tr>
+          <tr><td>Tổ Tiếng Anh</td><td class="num">9</td><td class="num">196</td></tr>
+          <tr><td>Tổ Văn phòng</td><td class="num">5</td><td class="num">104</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-th-ho-van-cuong" data-name="Trường Tiểu học Hồ Văn Cường" data-alert="yellow">
+        <h3>Trường Tiểu học Hồ Văn Cường <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 8 tổ)</span></h3>
+        <span class="badge amber">🟡 Lưu ý — 47 NV tập thể chưa giao</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">82</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">82/82</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">1.259</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber">Còn <b>47 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11 — cùng mức cao nhất toàn phường với Phòng Kinh tế, Hạ tầng và Đô thị. Trường có <b>trường hợp cá nhân 01–02 nhiệm vụ duy nhất còn lại của toàn phường: Đ/c Lê Thị Kim Quyên, Tổ 7, 02 nhiệm vụ</b>.</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu)</td><td class="num">4</td><td class="num">89</td></tr>
+          <tr><td>Tổ 1</td><td class="num">13</td><td class="num">216</td></tr>
+          <tr><td>Tổ 2</td><td class="num">12</td><td class="num">183</td></tr>
+          <tr><td>Tổ 3</td><td class="num">10</td><td class="num">192</td></tr>
+          <tr><td>Tổ 4</td><td class="num">8</td><td class="num">132</td></tr>
+          <tr><td>Tổ 5</td><td class="num">10</td><td class="num">161</td></tr>
+          <tr><td>Tổ 6</td><td class="num">9</td><td class="num">114</td></tr>
+          <tr><td>Tổ 7</td><td class="num">7</td><td class="num">82</td></tr>
+          <tr><td>Tổ Văn phòng</td><td class="num">9</td><td class="num">90</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-mn-huong-duong" data-name="Trường Mầm non Hướng Dương" data-alert="green">
+        <h3>Trường Mầm non Hướng Dương <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 5 tổ)</span></h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">50</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">50/50</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">871</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Tất cả các tổ đều đã nhập danh mục, 100% cá nhân có SPCV, không có trường hợp 01–02 nhiệm vụ.</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu)</td><td class="num">3</td><td class="num">59</td></tr>
+          <tr><td>Tổ Nhà trẻ</td><td class="num">14</td><td class="num">224</td></tr>
+          <tr><td>Tổ 3–4 tuổi</td><td class="num">11</td><td class="num">203</td></tr>
+          <tr><td>Tổ 4–5 tuổi</td><td class="num">9</td><td class="num">154</td></tr>
+          <tr><td>Tổ 5–6 tuổi</td><td class="num">11</td><td class="num">191</td></tr>
+          <tr><td>Tổ Văn phòng</td><td class="num">2</td><td class="num">40</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-mn-phuong-hong" data-name="Trường Mầm non Phượng Hồng Tổ 4-5 tuổi 02 cá nhân chưa có SPCV" data-alert="yellow">
+        <h3>Trường Mầm non Phượng Hồng <span style="color:var(--muted);font-weight:600;font-size:12.5px">(+ 5 tổ)</span></h3>
+        <span class="badge amber">🟡 Lưu ý — 02 cá nhân chưa có SPCV (Tổ 4–5 tuổi)</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">67</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">11/13</div><div class="l">Có SPCV — Tổ 4–5 tuổi</div></div><div class="u-stat"><div class="n">889</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">2</div><div class="l">Chưa có SPCV</div></div></div>
+        <div class="bar amber"><i style="width:97%"></i></div>
+        <p class="u-note amber"><b>Còn 02 cá nhân chưa có Sổ phân công việc</b> — cả 02 trường hợp còn lại của toàn phường đều thuộc Tổ 4–5 tuổi của trường (tổ có 11/13 người có SPCV). Trường còn <b>07 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11.</p>
+        <details class="sub"><summary>Xem chi tiết từng tổ trực thuộc</summary>
+          <table class="sub-table"><tr><th>Đơn vị / Tổ</th><th class="num">Người</th><th class="num">Nhiệm vụ</th></tr>
+          <tr><td>Trường (Ban giám hiệu)</td><td class="num">4</td><td class="num">94</td></tr>
+          <tr><td>Tổ nhà trẻ</td><td class="num">17</td><td class="num">195</td></tr>
+          <tr><td>Tổ 3–4 tuổi</td><td class="num">16</td><td class="num">206</td></tr>
+          <tr><td>Tổ 4–5 tuổi ✓ đã nhập danh mục</td><td class="num">11</td><td class="num">140</td></tr>
+          <tr><td>Tổ 5–6 tuổi</td><td class="num">16</td><td class="num">220</td></tr>
+          <tr><td>Tổ văn phòng</td><td class="num">3</td><td class="num">34</td></tr></table>
+        </details>
+      </article>
+
+      <article class="unit" id="u-tram-y-te" data-name="Trạm Y tế phường" data-alert="green">
+        <h3>Trạm Y tế phường</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">29</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">29/29</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">327</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note green">Đơn vị đông người nhất khối UBND, 100% có SPCV, không có trường hợp 01–02 nhiệm vụ.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== VŨ TRANG ===== -->
+  <section class="group" id="sec-vu-trang" data-group="vu-trang">
+    <div class="sec-head"><h2>IX. Lực lượng vũ trang / Khác</h2><span class="sec-sum">2 đơn vị · 2 người · 41 nhiệm vụ (không cộng trùng vào tổng phường) · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <div class="cards">
+      <article class="unit" id="u-cong-an" data-name="Công an phường Trần Đức Thuận" data-alert="yellow">
+        <h3>Công an phường Tân Phú</h3>
+        <span class="badge amber">🟡 Lưu ý — 15 NV tập thể chưa giao</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">32</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note amber">Trưởng Công an Trần Đức Thuận — 32 nhiệm vụ, xem chi tiết tại Nhóm 01. Đơn vị còn <b>15 nhiệm vụ tập thể chưa giao</b> theo báo cáo 20/11.</p>
+      </article>
+      <article class="unit" id="u-chqs" data-name="Ban CHQS phường Hoàng Phước Ánh Ban Chỉ huy Quân sự" data-alert="green">
+        <h3>Ban CHQS phường Tân Phú</h3>
+        <span class="badge green">🟢 Không cần lưu ý</span>
+        <div class="u-stats"><div class="u-stat"><div class="n">1</div><div class="l">Người dùng</div></div><div class="u-stat"><div class="n">1/1</div><div class="l">Có SPCV</div></div><div class="u-stat"><div class="n">9</div><div class="l">Nhiệm vụ</div></div><div class="u-stat"><div class="n">100%</div><div class="l">Tỷ lệ SPCV</div></div></div>
+        <div class="bar"><i style="width:100%"></i></div>
+        <p class="u-note plain">Chỉ huy trưởng Đ/c Hoàng Phước Ánh — 9 nhiệm vụ, xem chi tiết tại Nhóm 01. Đơn vị đã nhập danh mục.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== LƯU Ý TỔNG HỢP ===== -->
+  <section class="group" id="sec-bao-dong" data-group="bao-dong">
+    <div class="sec-head"><h2>X. Lưu ý tổng hợp</h2><span class="sec-sum">Tổng hợp mọi lưu ý của các khối — bấm để nhảy tới nhóm liên quan</span></div>
+    <div class="alert-list">
+      <div class="alert-card" style="border-left-color:var(--green)"><h4>🟢 Biến động chính so với 25/11</h4><p>Diện đánh giá 674 → 672 người; có SPCV 674 → 670 người; tổng nhiệm vụ 11.234 → 11.405 (tăng 171). Cá nhân chỉ có 01–02 nhiệm vụ giảm từ 04 còn 01 người. Đã hoàn thành cộng dồn 11.245 nhiệm vụ; đã được đánh giá 10.154 (95,64%).</p><button class="go" data-goto="tong-quan">→ Xem Tổng quan</button></div>
+      <div class="alert-card"><h4>🟡 463 nhiệm vụ chờ lãnh đạo đánh giá · 02 cá nhân chưa có SPCV</h4><p>Toàn phường còn 463 nhiệm vụ đã gửi, chờ lãnh đạo đánh giá. Còn 02 cá nhân chưa có Sổ phân công việc, đều thuộc Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng (11/13 người có SPCV).</p><button class="go" data-goto="truong-hoc">→ Xem Trường học</button></div>
+      <div class="alert-card red"><h4>🔴 02 đơn vị chưa nhập danh mục</h4><p>Ban Kinh tế – Ngân sách HĐND · Ban Văn hóa – Xã hội HĐND. Tỷ lệ toàn phường đạt 63/65 (96,92%); cả 02 đơn vị còn thiếu đều thuộc Khối HĐND.</p><button class="go" data-goto="khoi-hdnd">→ Xem Khối HĐND</button></div>
+      <div class="alert-card"><h4>🟡 Danh mục BTV còn 01 nội dung chưa hoàn thành, 02 hoàn thành một phần</h4><p>Còn 01 nội dung chưa hoàn thành (TT 29 — đ/c Cúc, chưa có tiến độ) và 02 nội dung hoàn thành một phần (TT 14 — phần đ/c Thuận đã cập nhật, còn phần đ/c Cúc; TT 24 — phần đ/c Cúc đã xong, còn phần đ/c Bình) — hạn chung 15/12/2026, chưa tới hạn. Tiến độ BTV đã đạt 40/43 hoàn thành (93,0%), tăng 10 nội dung so với 30/43 tại ngày 27/11/2026.</p><button class="go" data-goto="nhom-01">→ Xem bóc tách Nhóm 01</button></div>
+      <div class="alert-card"><h4>🟡 01 cá nhân chỉ có 02 nhiệm vụ</h4><p>Đ/c Lê Thị Kim Quyên (Tổ 7, Trường Tiểu học Hồ Văn Cường) — trường hợp cá nhân có 01–02 nhiệm vụ duy nhất còn lại của toàn phường, giảm từ 04 người ngày 25/11. Cần kiểm tra độ bao quát theo chức trách — không chạy theo số lượng hình thức.</p><button class="go" data-goto="truong-hoc">→ Xem Trường học</button></div>
+      <div class="alert-card"><h4>🟡 11 cá nhân từ 40 nhiệm vụ trở lên</h4><p>Cao nhất là Đ/c Đỗ Thành Đạt — 161 nhiệm vụ; riêng Phòng Kinh tế, Hạ tầng và Đô thị có 4/11 người thuộc nhóm này. Cần rà soát chống trùng lặp, chia nhỏ nhiệm vụ.</p><button class="go" data-goto="khoi-ubnd">→ Xem Khối UBND</button></div>
+      <div class="alert-card"><h4>🟡 144 nhiệm vụ tập thể chưa giao (11,76%) — theo báo cáo 20/11</h4><p>Phòng Kinh tế, HT &amp; ĐT: 47 · TH Hồ Văn Cường: 47 · TH Huỳnh Văn Chính: 27 · Công an phường: 15 · MN Phượng Hồng: 07 · Ủy ban MTTQ: 01. Số này chưa có bản xuất mới tại kỳ 25/11. Mục tiêu: 100% danh mục tập thể được giao.</p><button class="go" data-goto="tong-quan">→ Xem Tổng quan</button></div>
+      <div class="alert-card"><h4>🟡 Tồn đọng Nhóm 01: 08 chưa hoàn thành · 29 chờ đánh giá · 07 bị từ chối</h4><p>Chưa hoàn thành 8 nhiệm vụ (phân công 2, tự đăng ký 6). Chờ đánh giá 29 nhiệm vụ — riêng Đ/c Trần Đức Thuận 15 (tồn đọng lớn nhất Nhóm 01). Bị từ chối 7 nhiệm vụ: Đ/c Trần Đức Thuận 4, Đ/c Hoàng Phước Ánh 2, Đ/c Phạm Đại Phương 1. (Số liệu iCPV chốt ngày 29/11/2026.)</p><button class="go" data-goto="nhom-01">→ Xem Nhóm 01</button></div>
+    </div>
+  </section>
+
+  <!-- ===== ĐỀ XUẤT ===== -->
+  <section class="group" id="sec-de-xuat" data-group="de-xuat">
+    <div class="sec-head"><h2>XI. Đề xuất, kiến nghị</h2><span class="sec-sum">Theo Báo cáo ngày 29/11/2026 của Ban Xây dựng Đảng đã được duyệt — các kiến nghị hoàn thành trước ngày 30/11/2026</span></div>
+    <div class="deadline-box">
+      <p class="dl-title">⏰ CÁC KIẾN NGHỊ PHẢI HOÀN THÀNH TRƯỚC NGÀY 30/11/2026</p>
+      <p>Toàn bộ nội dung đề xuất, kiến nghị tại mục này phải <b>hoàn thành trước ngày 30/11/2026</b> để kịp tổng hợp bản giấy trình xin ý kiến <b>Thường trực Đảng ủy, Ban Thường vụ Đảng ủy</b> — đây là thời hạn cứng đặt lên đầu mục Đề xuất, kiến nghị để Thường trực Đảng ủy theo dõi và đôn đốc.</p>
+    </div>
+    <div class="panel">
+      <ol class="rec">
+        <li><b>Thường trực HĐND chỉ đạo hai ban HĐND hoàn thiện danh mục đơn vị.</b> Ban Kinh tế – Ngân sách HĐND và Ban Văn hóa – Xã hội HĐND hoàn thiện danh mục sản phẩm công việc của đơn vị, xác nhận việc đăng ký và gửi duyệt đúng quy trình (trường hợp cá nhân chưa có SPCV tại Ban Văn hóa – Xã hội đã được xử lý bằng cách chuyển sang nhóm không thuộc diện đánh giá).</li>
+        <li><b>Các đồng chí phụ trách danh mục BTV đẩy nhanh 01 nội dung chưa hoàn thành và hoàn thiện 02 nội dung đang hoàn thành một phần.</b> Nội dung chưa hoàn thành là <b>TT 29</b> (đ/c Trần Thị Hồng Cúc); hai nội dung một phần gồm <b>phần còn lại của TT 14</b> (phần đ/c Cúc) và <b>phần còn lại của TT 24</b> (phần đ/c Võ Trương Bình — NQ 26, NQ 27). Tất cả các nội dung này đều có hạn 15/12/2026, cần chủ động tiến độ, không chờ tới hạn.</li>
+        <li><b>Thủ trưởng đơn vị rà soát cá nhân ở hai cực số lượng.</b> Rà soát 01 cá nhân chỉ có 02 nhiệm vụ còn lại của toàn phường — Đ/c Lê Thị Kim Quyên, Tổ 7 Trường Tiểu học Hồ Văn Cường (kiểm tra độ bao quát theo chức trách) và 11 cá nhân từ 40 nhiệm vụ trở lên, cao nhất là Đ/c Đỗ Thành Đạt với 161 nhiệm vụ (rà soát chống trùng lặp, chia nhỏ nhiệm vụ); đối chiếu nhiệm vụ với phân công thực tế, độ khó, thời hạn và sản phẩm đầu ra — không chạy theo số lượng hình thức. Đồng thời hoàn thiện SPCV cho 02 cá nhân chưa có tại Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng.</li>
+        <li><b>Lãnh đạo các cấp đẩy nhanh đánh giá nhiệm vụ đã hoàn thành.</b> Toàn phường còn 463 nhiệm vụ chờ lãnh đạo đánh giá; riêng Nhóm 01 còn 29 nhiệm vụ chờ đánh giá (Đ/c Trần Đức Thuận 15 nhiệm vụ) và 07 nhiệm vụ bị từ chối cần xử lý dứt điểm — hoàn thành trước ngày 30/11/2026.</li>
+        <li><b>UBND phường bảo đảm 100% danh mục tập thể được giao.</b> Chỉ đạo cơ quan chuyên môn theo dõi, kiểm tra tiến độ tập thể và cá nhân, bảo đảm hệ thống ghi nhận 100% danh mục sản phẩm của tập thể (hiện còn 144 nhiệm vụ tập thể chưa giao theo báo cáo 20/11); cập nhật danh sách cá nhân không tự đánh giá trong quý để chốt đúng đối tượng đánh giá KPI Quý IV/2026.</li>
+        <li><b>Thủ trưởng phê duyệt hằng ngày và chịu trách nhiệm.</b> Thủ trưởng các cơ quan, đơn vị hằng ngày vào hệ thống theo dõi, phê duyệt danh mục, đánh giá chất lượng sản phẩm thuộc thẩm quyền và chịu trách nhiệm hoàn toàn về kết quả, tiến độ của đơn vị mình.</li>
+        <li><b>Ban Xây dựng Đảng tiếp tục tổng hợp, cập nhật dashboard và báo cáo kịp thời.</b> Ban Xây dựng Đảng phối hợp Tổ hỗ trợ và Văn phòng Đảng ủy tổng hợp kết quả xác minh, hướng dẫn các tập thể, cá nhân còn vướng, cập nhật dashboard theo dõi và báo cáo kịp thời Thường trực Đảng ủy.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== KHÓ KHĂN, VƯỚNG MẮC CỦA CÁC ĐƠN VỊ ===== -->
+  <section class="group" id="sec-kho-khan" data-group="kho-khan">
+    <div class="sec-head"><h2>XII. Khó khăn, vướng mắc của các đơn vị</h2><span class="sec-sum">Tổng hợp từ biểu mẫu báo cáo tiến độ KPI hằng ngày Quý IV/2026 · 25 đơn vị cha · Số liệu chốt ngày 29 tháng 11 năm 2026</span></div>
+    <p class="sec-desc">Phần này tổng hợp cột Vướng mắc của 25 đơn vị cha (sheet Don_vi), Nhóm 01 (sheet Nhom_1) và mục Lưu ý, Kiểm tra bắt buộc (sheet Tong_hop) trong biểu mẫu báo cáo tiến độ KPI hằng ngày Quý IV/2026 trên Google Drive — gồm tổng hợp theo 06 nhóm vấn đề và bảng chi tiết theo từng đơn vị.</p>
+
+    <h3 style="margin:18px 0 10px;font-size:16.5px">Tổng hợp theo nhóm vấn đề</h3>
+    <div class="alert-list">
+      <div class="alert-card red"><h4>A. Nhiệm vụ chờ lãnh đạo đánh giá còn nhiều — khó khăn lớn nhất toàn hệ thống</h4><p>Toàn phường còn <b>463 nhiệm vụ chờ lãnh đạo đánh giá</b> (đã hoàn thành cộng dồn 11.245; đã gửi đánh giá 10.617; đã được đánh giá 10.154 — 95,64%). Riêng Nhóm 01 còn 29 nhiệm vụ chờ đánh giá, trong đó Đ/c Trần Đức Thuận 15 nhiệm vụ; xếp loại Quý IV/2026 chưa chốt (0/672), hạn chốt 15/12/2026.</p></div>
+      <div class="alert-card red"><h4>B. Chưa nhập Danh mục sản phẩm công việc: 02 đơn vị</h4><p>Ban Kinh tế – Ngân sách HĐND và Ban Văn hóa – Xã hội HĐND. Toàn hệ thống đạt 63/65 đơn vị đã nhập.</p></div>
+      <div class="alert-card"><h4>C. Nhiệm vụ tập thể chưa phân giao <span style="font-weight:600;color:var(--muted)">(theo báo cáo 20/11/2026, tổng 144 nhiệm vụ)</span></h4><p>Phòng Kinh tế, Hạ tầng và Đô thị: 47 · Trường TH Hồ Văn Cường: 47 · Công an phường: 15 · Trường MN Phượng Hồng: 07 · Ủy ban MTTQ: 01.</p></div>
+      <div class="alert-card"><h4>D. Cá nhân có quá ít nhiệm vụ (01–02 nhiệm vụ): còn 01 người · 02 cá nhân chưa có SPCV</h4><p>Đ/c Lê Thị Kim Quyên (Tổ 7, Trường TH Hồ Văn Cường, 02 nhiệm vụ) — giảm từ 04 người ngày 25/11; cần kiểm tra độ bao quát theo chức trách. Còn 02 cá nhân chưa có Sổ phân công việc, đều thuộc Tổ 4–5 tuổi, Trường Mầm non Phượng Hồng (11/13 người có SPCV).</p></div>
+      <div class="alert-card"><h4>E. Cá nhân có số nhiệm vụ cao, cần rà soát trùng lặp và cân đối</h4><p>11 người từ 40 nhiệm vụ trở lên; cao nhất là Đ/c Đỗ Thành Đạt (Phòng Kinh tế, Hạ tầng và Đô thị) với 161 nhiệm vụ; riêng Phòng Kinh tế, Hạ tầng và Đô thị có 4/11 người thuộc nhóm này; THCS Nguyễn Trãi có 05 người từ 30 trở lên; bình quân THCS Hoàng Diệu cao 22,9 nhiệm vụ/người.</p></div>
+      <div class="alert-card"><h4>F. Kiểm tra bắt buộc phục vụ kiểm điểm cuối năm</h4><p>Rà soát tài khoản không còn tổ chức, nhóm không thuộc diện đánh giá và luồng kiểm điểm cuối năm, thủ trưởng đơn vị xác nhận; vướng mắc phát sinh ghi tại cột J sheet Don_vi của biểu mẫu hằng ngày. Chế độ báo cáo: trước 17 giờ hằng ngày; đơn vị hoàn thành 100% có xác nhận thì không báo cáo lặp lại, chỉ cập nhật khi phát sinh.</p></div>
+    </div>
+
+    <h3 style="margin:24px 0 10px;font-size:16.5px">Chi tiết theo 25 đơn vị cha</h3>
+    <div class="table-wrap">
+      <table class="diff">
+        <thead><tr>
+          <th style="min-width:190px">Đơn vị</th>
+          <th class="num">Người thuộc diện đánh giá</th>
+          <th class="num">Nhiệm vụ cá nhân</th>
+          <th style="min-width:300px">Khó khăn, vướng mắc chính</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Ban CHQS phường</td><td class="num" data-label="Người thuộc diện đánh giá">1</td><td class="num" data-label="Nhiệm vụ cá nhân">9</td><td data-label="Khó khăn, vướng mắc chính">Chỉ huy trưởng thuộc Nhóm 01: còn 2 nhiệm vụ tự đăng ký chưa hoàn thành, 2 nhiệm vụ bị từ chối, 1 chờ đánh giá (xem chi tiết tại Nhóm 01); đơn vị đã nhập danh mục.</td></tr>
+          <tr><td>Ban Kinh tế – Ngân sách HĐND</td><td class="num" data-label="Người thuộc diện đánh giá">1</td><td class="num" data-label="Nhiệm vụ cá nhân">30</td><td data-label="Khó khăn, vướng mắc chính">Cá nhân đã có SPCV (Phó Trưởng ban Lê Hồ Ngọc Dung, 30 nhiệm vụ) nhưng đơn vị <b>chưa nhập Danh mục sản phẩm công việc</b> vào kỳ hiện tại — cần hoàn thiện và gửi duyệt đúng quy trình.</td></tr>
+          <tr><td>Ban Quản lý dự án đầu tư xây dựng</td><td class="num" data-label="Người thuộc diện đánh giá">11</td><td class="num" data-label="Nhiệm vụ cá nhân">97</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục, 100% cá nhân có SPCV; bình quân nhiệm vụ/người thấp nhất khối (8,8) nhưng không có trường hợp 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Ban Văn hóa – Xã hội HĐND</td><td class="num" data-label="Người thuộc diện đánh giá">0</td><td class="num" data-label="Nhiệm vụ cá nhân">0</td><td data-label="Khó khăn, vướng mắc chính">Đã xử lý phần cá nhân (đ/c Đào Thanh Quang chuyển sang nhóm không thuộc diện đánh giá); đơn vị vẫn <b>chưa nhập Danh mục sản phẩm công việc</b> vào kỳ hiện tại.</td></tr>
+          <tr><td>Ban Xây dựng Đảng</td><td class="num" data-label="Người thuộc diện đánh giá">5</td><td class="num" data-label="Nhiệm vụ cá nhân">72</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục; không có cá nhân 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Công an phường</td><td class="num" data-label="Người thuộc diện đánh giá">1</td><td class="num" data-label="Nhiệm vụ cá nhân">32</td><td data-label="Khó khăn, vướng mắc chính">Trưởng Công an thuộc Nhóm 01 — tồn đọng lớn nhất Nhóm 01: 15 nhiệm vụ chờ đánh giá, 4 nhiệm vụ bị từ chối, 1 nhiệm vụ được phân công chưa hoàn thành; còn 15 nhiệm vụ tập thể chưa giao theo báo cáo 20/11.</td></tr>
+          <tr><td>Hội đồng nhân dân phường</td><td class="num" data-label="Người thuộc diện đánh giá">1</td><td class="num" data-label="Nhiệm vụ cá nhân">6</td><td data-label="Khó khăn, vướng mắc chính">Phó Chủ tịch HĐND thuộc Nhóm 01; đơn vị đã nhập danh mục.</td></tr>
+          <tr><td>Phòng Kinh tế, Hạ tầng và Đô thị</td><td class="num" data-label="Người thuộc diện đánh giá">26</td><td class="num" data-label="Nhiệm vụ cá nhân">683</td><td data-label="Khó khăn, vướng mắc chính">Còn 47 nhiệm vụ tập thể chưa giao (nhiều nhất toàn phường, theo báo cáo 20/11); cá nhân cao nhất toàn phường Đ/c Đỗ Thành Đạt 161 nhiệm vụ; phòng có 4/11 cá nhân thuộc nhóm từ 40 nhiệm vụ trở lên của toàn phường — ưu tiên rà soát trùng lặp.</td></tr>
+          <tr><td>Phòng Văn hóa – Xã hội</td><td class="num" data-label="Người thuộc diện đánh giá">14</td><td class="num" data-label="Nhiệm vụ cá nhân">329</td><td data-label="Khó khăn, vướng mắc chính">Trưởng phòng Phí Thị Ngọc Yến có 43 nhiệm vụ, thuộc nhóm từ 40 nhiệm vụ trở lên toàn phường.</td></tr>
+          <tr><td>Trung tâm Chính trị</td><td class="num" data-label="Người thuộc diện đánh giá">3</td><td class="num" data-label="Nhiệm vụ cá nhân">23</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục; không có cá nhân 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Trung tâm Hành chính công</td><td class="num" data-label="Người thuộc diện đánh giá">7</td><td class="num" data-label="Nhiệm vụ cá nhân">76</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục, 100% cá nhân có SPCV, không có trường hợp 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Trung tâm cung ứng dịch vụ công</td><td class="num" data-label="Người thuộc diện đánh giá">9</td><td class="num" data-label="Nhiệm vụ cá nhân">106</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục, 100% cá nhân có SPCV.</td></tr>
+          <tr><td>Trường MN Hướng Dương</td><td class="num" data-label="Người thuộc diện đánh giá">50</td><td class="num" data-label="Nhiệm vụ cá nhân">871</td><td data-label="Khó khăn, vướng mắc chính">Tất cả các tổ đã nhập danh mục, 100% cá nhân có SPCV, không có trường hợp 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Trường MN Phượng Hồng</td><td class="num" data-label="Người thuộc diện đánh giá">67</td><td class="num" data-label="Nhiệm vụ cá nhân">889</td><td data-label="Khó khăn, vướng mắc chính">Còn 02 cá nhân chưa có SPCV — cả 02 trường hợp của toàn phường đều thuộc Tổ 4–5 tuổi (11/13 người có SPCV); còn 07 nhiệm vụ tập thể chưa giao theo báo cáo 20/11.</td></tr>
+          <tr><td>Trường TH Huỳnh Văn Chính</td><td class="num" data-label="Người thuộc diện đánh giá">127</td><td class="num" data-label="Nhiệm vụ cá nhân">1.997</td><td data-label="Khó khăn, vướng mắc chính">Đã khắc phục 02 cá nhân từ 01 lên 18 và 10 nhiệm vụ; trường hợp cá nhân 02 nhiệm vụ tại trường đã khắc phục.</td></tr>
+          <tr><td>Trường TH Hồ Văn Cường</td><td class="num" data-label="Người thuộc diện đánh giá">82</td><td class="num" data-label="Nhiệm vụ cá nhân">1.259</td><td data-label="Khó khăn, vướng mắc chính">Còn 47 nhiệm vụ tập thể chưa giao theo báo cáo 20/11 (cùng mức cao nhất toàn phường); có trường hợp cá nhân 01–02 nhiệm vụ duy nhất còn lại của toàn phường: Đ/c Lê Thị Kim Quyên, Tổ 7, 02 nhiệm vụ.</td></tr>
+          <tr><td>Trường THCS Hoàng Diệu</td><td class="num" data-label="Người thuộc diện đánh giá">78</td><td class="num" data-label="Nhiệm vụ cá nhân">1.786</td><td data-label="Khó khăn, vướng mắc chính">Bình quân nhiệm vụ/người cao (22,9); không có cá nhân 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Trường THCS Nguyễn Trãi</td><td class="num" data-label="Người thuộc diện đánh giá">115</td><td class="num" data-label="Nhiệm vụ cá nhân">1.996</td><td data-label="Khó khăn, vướng mắc chính">Tổng nhiệm vụ ở mức cao của khối trường học (1.996, chỉ sau Trường TH Huỳnh Văn Chính — 1.997); 05 cá nhân từ 30 nhiệm vụ trở lên (Hiệu trưởng Lê Minh Công 44 nhiệm vụ).</td></tr>
+          <tr><td>Trạm Y tế</td><td class="num" data-label="Người thuộc diện đánh giá">29</td><td class="num" data-label="Nhiệm vụ cá nhân">327</td><td data-label="Khó khăn, vướng mắc chính">Đơn vị đông người, 100% có SPCV, không có trường hợp 01–02 nhiệm vụ.</td></tr>
+          <tr><td>Văn phòng HĐND và UBND</td><td class="num" data-label="Người thuộc diện đánh giá">18</td><td class="num" data-label="Nhiệm vụ cá nhân">303</td><td data-label="Khó khăn, vướng mắc chính">Các trường hợp chuyên viên chỉ có 02 nhiệm vụ đã được khắc phục; Chánh Văn phòng Đặng Hoàng Ân có 77 nhiệm vụ — cần rà soát chống trùng lặp.</td></tr>
+          <tr><td>Văn phòng Đảng ủy</td><td class="num" data-label="Người thuộc diện đánh giá">5</td><td class="num" data-label="Nhiệm vụ cá nhân">120</td><td data-label="Khó khăn, vướng mắc chính">Chánh Văn phòng thuộc Nhóm 01 (33 nhiệm vụ): còn 1 nhiệm vụ được phân công bị từ chối và 1 nhiệm vụ được phân công chưa hoàn thành.</td></tr>
+          <tr><td>Đảng ủy phường</td><td class="num" data-label="Người thuộc diện đánh giá">2</td><td class="num" data-label="Nhiệm vụ cá nhân">57</td><td data-label="Khó khăn, vướng mắc chính">Bí thư và Phó Bí thư Thường trực thuộc Nhóm 01.</td></tr>
+          <tr><td>Ủy ban Kiểm tra Đảng ủy</td><td class="num" data-label="Người thuộc diện đánh giá">5</td><td class="num" data-label="Nhiệm vụ cá nhân">57</td><td data-label="Khó khăn, vướng mắc chính">Đã nhập danh mục.</td></tr>
+          <tr><td>Ủy ban MTTQ Việt Nam phường</td><td class="num" data-label="Người thuộc diện đánh giá">10</td><td class="num" data-label="Nhiệm vụ cá nhân">174</td><td data-label="Khó khăn, vướng mắc chính">Còn 01 nhiệm vụ tập thể chưa giao theo báo cáo 20/11; hai cá nhân có số nhiệm vụ cao: Lê Kim Lan 36, Nguyễn Thị Ngọc Trang 35.</td></tr>
+          <tr><td>Ủy ban nhân dân phường</td><td class="num" data-label="Người thuộc diện đánh giá">3</td><td class="num" data-label="Nhiệm vụ cá nhân">71</td><td data-label="Khó khăn, vướng mắc chính">Chủ tịch và 02 Phó Chủ tịch thuộc Nhóm 01.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Nguồn: Biểu mẫu báo cáo tiến độ KPI hằng ngày Quý IV/2026 trên Google Drive (sheet Don_vi, Nhom_1, Tong_hop), Số liệu chốt ngày 29 tháng 11 năm 2026; số nhiệm vụ tập thể chưa giao theo báo cáo 20/11/2026.</p>
+  </section>
+
+  <div class="empty hidden" id="emptyState">Không tìm thấy đơn vị nào khớp với điều kiện lọc hiện tại. Thử bỏ ô tìm kiếm hoặc tắt “Chỉ xem mục cần lưu ý”.</div>
+
+  <footer>
+    <b>Nguồn số liệu:</b> <b>Số liệu chốt ngày 29 tháng 11 năm 2026</b> — số liệu phần mềm iCPV kiểm tra ngày 29/11/2026 và file Excel phần mềm ngày 29/11/2026, kỳ (Chính thức) Đánh giá Quý IV/2026; <b>Báo cáo của Ban Xây dựng Đảng đã được duyệt ngày 29/11/2026</b>; tiến độ danh mục Ban Thường vụ theo file “17.11 TỔNG HỢP TIẾN ĐỘ DANH MỤC BTV” trên Drive đối chiếu ngày 29/11/2026 (không đổi, 40/43 — 93,0%); Báo cáo “Tiến độ đăng ký công việc trên Hệ thống KPI quý IV năm 2026” ngày 20/11/2026 của Ban Xây dựng Đảng (riêng số nhiệm vụ tập thể chưa có bản xuất mới). Dashboard là bản snapshot tại mốc 29/11/2026. Trưởng Ban Xây dựng Đảng ký báo cáo: Đ/c Nguyễn Thị Quỳnh Như.
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.group'));
+  var units = Array.prototype.slice.call(document.querySelectorAll('.unit'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var q = document.getElementById('q');
+  var alertBtn = document.getElementById('alertOnly');
+  var resultLine = document.getElementById('resultLine');
+  var emptyState = document.getElementById('emptyState');
+  var activeGroup = 'all';
+  var alertOnly = false;
+
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); }
+
+  function apply(){
+    var term = norm(q.value.trim());
+    var visibleUnits = 0, visibleSections = 0;
+    sections.forEach(function(sec){
+      var g = sec.getAttribute('data-group');
+      var groupMatch = (activeGroup==='all' || activeGroup===g);
+      if(!groupMatch){ sec.classList.add('hidden'); return; }
+      // For card sections, filter cards
+      var cards = sec.querySelectorAll('.unit');
+      var secVisible = true;
+      if(cards.length){
+        var anyVisible = false;
+        cards.forEach(function(card){
+          var nameMatch = !term || norm(card.getAttribute('data-name') + ' ' + card.textContent).indexOf(term) !== -1;
+          var alertMatch = !alertOnly || card.getAttribute('data-alert') !== 'green';
+          var show = nameMatch && alertMatch;
+          card.classList.toggle('hidden', !show);
+          if(show){ anyVisible = true; visibleUnits++; }
+        });
+        secVisible = anyVisible;
+      } else {
+        // Non-card sections (overview, nhom-01, bao-dong, de-xuat): hide when searching/alert-only narrows to cards
+        if(term || alertOnly){ secVisible = (g==='bao-dong' && alertOnly && !term) ? true : false; if((g==='nhom-01'||g==='btv') && term){ secVisible = norm(sec.textContent).indexOf(term)!==-1; } }
+      }
+      sec.classList.toggle('hidden', !secVisible);
+      if(secVisible) visibleSections++;
+    });
+    var msg = '';
+    if(activeGroup!=='all'){ var lbl = document.querySelector('.nav-item[data-filter="'+activeGroup+'"]'); msg = 'Đang xem: ' + (lbl ? lbl.textContent.trim().replace(/\s+/g,' ') : activeGroup) + '. '; }
+    if(term) msg += 'Tìm kiếm: “' + q.value.trim() + '”. ';
+    if(alertOnly) msg += 'Chỉ hiển thị đơn vị cần lưu ý (đỏ/vàng). ';
+    msg += visibleUnits ? ('Hiển thị ' + visibleUnits + ' thẻ đơn vị.') : '';
+    resultLine.textContent = msg;
+    emptyState.classList.toggle('hidden', !(visibleUnits===0 && (term||alertOnly)));
+  }
+
+  function setGroup(g, scroll){
+    activeGroup = g;
+    navItems.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-filter')===g); });
+    apply();
+    if(scroll && g!=='all'){
+      var sec = document.querySelector('section[data-group="'+g+'"]');
+      if(sec && !sec.classList.contains('hidden')){ sec.scrollIntoView({behavior:'smooth', block:'start'}); }
+      else { window.scrollTo({top:0, behavior:'smooth'}); }
+    } else if(scroll){ window.scrollTo({top:0, behavior:'smooth'}); }
+  }
+
+  navItems.forEach(function(btn){
+    btn.addEventListener('click', function(){ setGroup(btn.getAttribute('data-filter'), true); });
+  });
+  document.querySelectorAll('[data-unit]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      q.value = '';
+      if(alertOnly){ alertOnly = false; alertBtn.setAttribute('aria-pressed','false'); }
+      setGroup('all', false);
+      document.querySelectorAll('[data-unit]').forEach(function(b){ b.classList.toggle('active', b===btn); });
+      var el = document.getElementById(btn.getAttribute('data-unit'));
+      if(el){ setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 2600); }, 60); }
+    });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setGroup(btn.getAttribute('data-goto'), true); });
+  });
+  q.addEventListener('input', apply);
+  alertBtn.addEventListener('click', function(){
+    alertOnly = !alertOnly;
+    alertBtn.setAttribute('aria-pressed', alertOnly ? 'true' : 'false');
+    apply();
+  });
+  apply();
+})();
+</script>
+<script>
+(function(){
+  // ===== Phụ lục chi tiết: đóng mặc định, bấm mới mở =====
+  var DETAIL = ['btv','nhom-01','khoi-dang','khoi-hdnd','khoi-mttq','khoi-ubnd','truong-hoc','vu-trang','bao-dong','de-xuat','kho-khan'];
+  var secs = [];
+  DETAIL.forEach(function(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(!sec) return;
+    sec.classList.add('appendix','collapsed');
+    var head = sec.querySelector('.sec-head');
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+    var node = head.nextSibling;
+    var nodes = [];
+    while(node){ nodes.push(node); node = node.nextSibling; }
+    nodes.forEach(function(n){ body.appendChild(n); });
+    sec.appendChild(body);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-toggle';
+    btn.setAttribute('aria-expanded','false');
+    btn.textContent = '▸ Mở chi tiết';
+    btn.addEventListener('click', function(){ setOpen(sec, sec.classList.contains('collapsed')); });
+    head.appendChild(btn);
+    sec._toggle = btn;
+    secs.push(sec);
+  });
+  function setOpen(sec, open){
+    sec.classList.toggle('collapsed', !open);
+    if(sec._toggle){
+      sec._toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sec._toggle.textContent = open ? '▾ Thu gọn' : '▸ Mở chi tiết';
+    }
+  }
+  function openGroup(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+  }
+  // Mở đúng mục trước khi cơ chế lọc/cuộn của trang chạy (bắt sự kiện ở pha capture)
+  document.addEventListener('click', function(e){
+    var nav = e.target.closest ? e.target.closest('.nav-item[data-filter], [data-goto]') : null;
+    if(nav){
+      var g = nav.getAttribute('data-filter') || nav.getAttribute('data-goto');
+      if(g && g !== 'all' && g !== 'tong-quan') openGroup(g);
+      return;
+    }
+    var unitBtn = e.target.closest ? e.target.closest('[data-unit]') : null;
+    if(unitBtn){
+      var el = document.getElementById(unitBtn.getAttribute('data-unit'));
+      var sec = el ? el.closest('section.group') : null;
+      if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+    }
+  }, true);
+  // Tìm kiếm: tự mở các mục phụ lục để thấy kết quả; ô “chỉ xem lưu ý” mở mục Lưu ý tổng hợp
+  var q = document.getElementById('q');
+  if(q){ q.addEventListener('input', function(){ if(q.value.trim()){ secs.forEach(function(s){ setOpen(s, true); }); } }); }
+  var alertBtn = document.getElementById('alertOnly');
+  if(alertBtn){ alertBtn.addEventListener('click', function(){ if(alertBtn.getAttribute('aria-pressed') === 'true') openGroup('bao-dong'); }); }
+  var openAll = document.getElementById('openAllAppx');
+  var closeAll = document.getElementById('closeAllAppx');
+  if(openAll){ openAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, true); }); }); }
+  if(closeAll){ closeAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, false); }); document.getElementById('phu-luc').scrollIntoView({behavior:'smooth', block:'start'}); }); }
+})();
+</script>
+</body>
+</html>
