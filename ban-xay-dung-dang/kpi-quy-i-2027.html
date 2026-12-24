@@ -1,27 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiến độ KPI quý I/2027 (iCPV) — Ban Xây dựng Đảng phường Tân Phú</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Dashboard KPI Quý I/2027 — Phường Tân Phú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface2:#eef1f5; --ink:#17212e; --muted:#5a6b80; --line:#dde3ea;
+  --red:#b4232a; --red-bg:#fdecec; --red-ink:#8f1d22;
+  --navy:#1b3a5c; --navy-bg:#e8eef5;
+  --amber:#9a6a00; --amber-bg:#fdf3d7; --amber-border:#e3c15c;
+  --green:#1d7a3a; --green-bg:#e6f4ea;
+  --shadow:0 1px 3px rgba(16,30,50,.08),0 4px 14px rgba(16,30,50,.05);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161e; --surface:#1b222d; --surface2:#232d3b; --ink:#e9edf3; --muted:#9fb0c3; --line:#2e3a4a;
+    --red:#e5534b; --red-bg:#3a2226; --red-ink:#ff9d97;
+    --navy:#7aa7d9; --navy-bg:#223349;
+    --amber:#e0b84f; --amber-bg:#3a3118; --amber-border:#6b5a22;
+    --green:#5cc97a; --green-bg:#1e3325;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+a{color:var(--navy)}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ===== Layout ===== */
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;width:264px;flex:0 0 264px;padding:20px 14px;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);z-index:20}
+.main{flex:1;min-width:0;padding:22px 26px 60px}
+.side-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 8px 8px}
+.side-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 10px;font:inherit;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;margin-bottom:2px}
+.nav-item:hover{background:var(--surface2)}
+.nav-item.active{background:var(--navy-bg);border-color:var(--line);font-weight:700}
+.nav-item .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.nav-item .cnt{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+.nav-item .alert-n{background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:auto}
+.side-note{margin:16px 8px 0;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.side-note b{color:var(--ink)}
+
+/* ===== Hero ===== */
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#16304e 0%,#1b3a5c 55%,#7a1f24 130%)}
+.hero h1{margin:0 0 6px;font-size:clamp(21px,3.2vw,30px);line-height:1.25;font-weight:800}
+.hero p{margin:0;opacity:.88;max-width:760px;font-size:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.chip.solid{background:#fff;color:#16304e;border-color:#fff}
+
+/* ===== KPI cards ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .k-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-value{font-size:30px;font-weight:800;line-height:1.15;margin:4px 0 2px}
+.kpi .k-value small{font-size:15px;font-weight:600;color:var(--muted)}
+.kpi .k-sub{font-size:12.5px;color:var(--muted)}
+.kpi.red .k-value{color:var(--red)}
+.bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.bar.amber>i{background:#d99a06}.bar.red>i{background:var(--red)}.bar.navy>i{background:var(--navy)}
+
+/* ===== Controls ===== */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px;position:sticky;top:0;z-index:15;background:var(--bg);padding:10px 0}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:0 12px}
+.search input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;outline:none;padding:9px 0}
+.toggle{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.toggle[aria-pressed="true"]{background:var(--red-bg);border-color:var(--red);color:var(--red-ink)}
+.result-line{font-size:13px;color:var(--muted);margin:6px 2px 0}
+
+/* ===== Sections ===== */
+section.group{margin-top:34px;scroll-margin-top:70px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.sec-head h2{margin:0;font-size:20px;font-weight:800}
+.sec-head .sec-sum{font-size:13px;color:var(--muted);font-weight:600}
+.sec-desc{font-size:13.5px;color:var(--muted);margin:8px 0 14px;max-width:900px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.unit h3{margin:0;font-size:15.5px;line-height:1.35}
+.unit .u-stats{display:flex;gap:16px;flex-wrap:wrap}
+.u-stat .n{font-size:20px;font-weight:800;line-height:1.1}
+.u-stat .l{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.unit .u-note{font-size:13px;border-radius:9px;padding:9px 11px;line-height:1.5}
+.u-note.red{background:var(--red-bg);color:var(--red-ink)}
+.u-note.amber{background:var(--amber-bg);color:var(--amber)}
+.u-note.green{background:var(--green-bg);color:var(--green)}
+.u-note.plain{background:var(--surface2);color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;width:fit-content}
+.badge.red{background:var(--red);color:#fff}
+.badge.amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.badge.green{background:var(--green-bg);color:var(--green);border:1px solid currentColor}
+.unit .bar{margin-top:2px}
+
+/* ===== Tables ===== */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--surface2);text-align:left;padding:11px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person b{display:block;font-size:14px}
+.person .role{color:var(--navy);font-weight:600;font-size:12.5px}
+.person .unit-name{color:var(--muted);font-size:12px}
+.flag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin:1px 2px 1px 0}
+.flag.red{background:var(--red-bg);color:var(--red-ink)}
+.flag.amber{background:var(--amber-bg);color:var(--amber)}
+.flag.gray{background:var(--surface2);color:var(--muted)}
+.footnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* ===== School sub-tables ===== */
+details.sub{border-top:1px dashed var(--line);padding-top:8px}
+details.sub summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--navy);padding:6px 0;list-style:none}
+details.sub summary::-webkit-details-marker{display:none}
+details.sub summary::before{content:"▸ "}
+details.sub[open ] summary::before{content:"▾ "}
+.sub-table{width:100%;font-size:12.5px;margin-top:6px}
+.sub-table td,.sub-table th{padding:6px 8px}
+.sub-table th{background:transparent;text-transform:none;letter-spacing:0;font-size:12px}
+
+/* ===== Alert summary ===== */
+.alert-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.alert-card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber-border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.alert-card.red{border-left-color:var(--red)}
+.alert-card h4{margin:0 0 5px;font-size:14.5px}
+.alert-card p{margin:0;font-size:13px;color:var(--muted)}
+.alert-card .go{margin-top:9px;font-size:12.5px;font-weight:700;background:none;border:0;color:var(--navy);cursor:pointer;padding:4px 0;font:inherit}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:16px}
+.axis-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+.axis-row .bar{margin:0}
+ol.rec{margin:0;padding-left:20px}
+ol.rec li{margin-bottom:10px;font-size:14px}
+ol.rec li b{display:block}
+.hidden{display:none !important}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);margin-top:14px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* ===== TOC tree (khối → đơn vị) ===== */
+.nav-sub{display:block;width:calc(100% - 22px);margin:0 0 2px 22px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;min-height:2rem}
+.nav-sub:hover{background:var(--surface2);color:var(--ink)}
+.nav-sub.active{background:var(--navy-bg);color:var(--ink);font-weight:700}
+.nav-subhead{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 8px 4px 22px}
+.unit{scroll-margin-top:84px}
+.unit.flash{outline:3px solid var(--amber-border);outline-offset:2px}
+@media (max-width:900px){
+  .sidebar .nav-subhead{display:none}
+  .nav-sub{width:auto;margin:0;white-space:nowrap}
+}
+
+/* ===== Nhóm 01 — thẻ đồng chí mở ra xem nhiệm vụ ===== */
+details.person-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+details.person-card summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 18px;min-height:2.25rem}
+details.person-card summary::-webkit-details-marker{display:none}
+details.person-card summary::after{content:"▸ Mở nhiệm vụ";margin-left:auto;font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap}
+details.person-card[open] summary::after{content:"▾ Thu gọn"}
+.p-who b{font-size:15.5px;display:block;line-height:1.3}
+.p-who .role{color:var(--navy);font-weight:600;font-size:12.5px;display:block}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--muted)}
+.p-chip.ok{background:var(--green-bg);color:var(--green)}
+.p-chip.warn{background:var(--amber-bg);color:var(--amber)}
+.p-chip.over{background:var(--red-bg);color:var(--red-ink)}
+.p-body{border-top:1px solid var(--line);padding:14px 18px 18px}
+.p-body h4{margin:16px 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.p-body h4:first-of-type{margin-top:10px}
+ul.tasks{list-style:none;margin:0;padding:0}
+ul.tasks li{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;font-size:13.5px;background:var(--surface)}
+ul.tasks.backlog li{border-color:var(--amber-border);background:var(--amber-bg)}
+.tt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12px;background:var(--navy-bg);color:var(--navy);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.due{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.st{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st.ok{background:var(--green-bg);color:var(--green)}
+.st.warn{background:var(--surface);color:var(--amber);border:1px solid var(--amber-border)}
+.st.part{background:var(--surface);color:var(--amber);border:1px dashed var(--amber-border)}
+.st.over{background:var(--red);color:#fff}
+.btv-lead{background:var(--green-bg);border:1px solid var(--green);border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:8px}
+.p-meta{font-size:13.5px;color:var(--muted)}
+.p-meta b{color:var(--ink)}
+.totals-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.totals-strip .p-chip{font-size:12.5px;padding:5px 12px}
+
+/* ===== Hạn cứng trong mục Đề xuất ===== */
+.deadline-box{background:var(--red-bg);border:2px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.deadline-box .dl-title{font-size:17px;font-weight:800;color:var(--red-ink);margin:0 0 4px}
+.deadline-box p{margin:0;font-size:13.5px}
+
+/* ===== Tổng hợp theo khối (mặt tiền) ===== */
+.block-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.block-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;background:none;border-top:0;border-left:0;border-right:0;font:inherit;color:var(--ink);text-align:left;width:100%;cursor:pointer}
+.block-row:last-child{border-bottom:0}
+.block-row .b-name{font-weight:600}
+.block-row .b-nums{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.block-row .b-flag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.block-row .b-flag.red{background:var(--red-bg);color:var(--red-ink)}
+.block-row .b-flag.amber{background:var(--amber-bg);color:var(--amber)}
+.block-row .b-flag.green{background:var(--green-bg);color:var(--green)}
+@media (max-width:700px){.block-rows{grid-template-columns:1fr}}
+
+/* ===== Chi tiết trong Tổng quan — đóng sẵn ===== */
+details.mini-details{margin-top:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:4px 18px 14px}
+details.mini-details>summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);padding:12px 0 4px;list-style:none}
+details.mini-details>summary::-webkit-details-marker{display:none}
+details.mini-details>summary::before{content:"▸ "}
+details.mini-details[open]>summary::before{content:"▾ "}
+details.mini-details .panel{box-shadow:none;margin-top:12px}
+
+/* ===== Phụ lục chi tiết — đóng mặc định, bấm mới mở ===== */
+.appendix-intro{margin-top:40px;border-top:3px solid var(--ink);padding-top:18px}
+.appendix-intro h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.appendix-intro p{margin:0 0 12px;font-size:13.5px;color:var(--muted);max-width:860px}
+.appendix-actions{display:flex;flex-wrap:wrap;gap:8px}
+.appendix-actions button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+section.group.appendix .sec-head{align-items:center}
+.sec-toggle{margin-left:auto;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:2.25rem}
+.sec-toggle[aria-expanded="true"]{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+section.group.appendix .sec-body{margin-top:14px}
+section.group.appendix.collapsed .sec-body{display:none}
+section.group.appendix.collapsed{margin-top:22px}
+section.group.appendix.collapsed .sec-head{border-bottom:1px solid var(--line);margin-bottom:0}
+
+/* ===== Bảng khó khăn theo đơn vị — xếp chồng trên mobile ===== */
+@media (max-width:900px){
+  table.diff thead{display:none}
+  table.diff,table.diff tbody,table.diff tr,table.diff td{display:block;width:100%}
+  table.diff tr{border-bottom:2px solid var(--line);padding:8px 4px}
+  table.diff td{border-bottom:0;padding:5px 12px;text-align:left !important;white-space:normal}
+  table.diff td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  table.diff td:first-child::before{display:none}
+  table.diff td:first-child{font-weight:700;font-size:14.5px}
+}
+
+/* ===== Mobile ===== */
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:sticky;top:0;height:auto;width:100%;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;overflow-x:auto;overflow-y:hidden}
+  .sidebar .side-label,.sidebar .side-note{display:none}
+  .sidebar nav{display:flex;gap:6px;width:max-content}
+  .nav-item{white-space:nowrap;width:auto;margin:0}
+  .main{padding:16px 14px 50px;width:100%}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr}
+  .controls{top:52px}
+  /* Leader table -> stacked cards */
+  table.leaders thead{display:none}
+  table.leaders,table.leaders tbody,table.leaders tr,table.leaders td{display:block;width:100%}
+  table.leaders tr{border-bottom:2px solid var(--line);padding:8px 4px}
+  table.leaders td{border-bottom:0;padding:5px 12px;text-align:left !important;white-space:normal}
+  table.leaders td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  table.leaders td.person::before{display:none}
+}
+@media (max-width:520px){.kpi-grid{grid-template-columns:1fr}.kpi .k-value{font-size:26px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body style="margin:0;background:#fff;color:#111">
-<p style="max-width:1100px;margin:16px auto 0;padding:0 24px;font-family:system-ui,sans-serif"><a href="./">← Về dashboard Ban Xây dựng Đảng</a></p>
-<section id="kpi-q1-2027" style="max-width:1100px;margin:32px auto;padding:24px;font-family:system-ui,sans-serif">
-<h2>Tiến độ KPI quý I/2027 (iCPV) — cập nhật 24/12/2026 14:20</h2>
-<p>Kỳ (Chính thức) Đánh giá Quý I/2027. Số lấy trực tiếp trên iCPV, chỉ đọc.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
-<div><b style="font-size:1.8rem">673</b><br>cán bộ / 65 đơn vị</div>
-<div><b style="font-size:1.8rem">0%</b><br>đã chốt xếp loại (0/673)</div>
-<div><b style="font-size:1.8rem">673</b><br>chưa nộp</div>
-<div><b style="font-size:1.8rem">436</b><br>chưa có nhiệm vụ (cảnh báo iCPV 14:20; 12:10 là 438, file xuất đếm 443)</div>
-<div><b style="font-size:1.8rem">2.554</b><br>nhiệm vụ đã đăng ký (file xuất 12:10)</div>
-<div><b style="font-size:1.8rem">0</b><br>quá hạn chưa chốt</div>
+<body>
+<div class="layout">
+
+<aside class="sidebar" aria-label="Mục lục">
+  <div class="side-label">Tổng quan — hiển thị ngay</div>
+  <nav id="toc">
+    <button class="nav-item active" data-filter="all"><span class="dot" style="background:var(--navy)"></span>Tất cả</button>
+    <button class="nav-item" data-filter="tong-quan"><span class="dot" style="background:#1d7a3a"></span>Tổng quan toàn phường</button>
+    <div class="side-label" style="margin-left:8px">Phụ lục chi tiết — bấm để mở</div>
+    <button class="nav-item" data-filter="don-doc"><span class="dot" style="background:#b4232a"></span>Đơn vị cần đôn đốc<span class="cnt">436 chưa có NV</span></button>
+    <button class="nav-item" data-filter="ban-xdd"><span class="dot" style="background:#b4232a"></span>Ban Xây dựng Đảng<span class="cnt">5 đ/c</span></button>
+    <button class="nav-item" data-filter="doi-chieu"><span class="dot" style="background:#c2410c"></span>Đối chiếu số liệu</button>
+    <button class="nav-item" data-filter="de-xuat"><span class="dot" style="background:#0e7490"></span>Đề xuất, kiến nghị</button>
+  </nav>
+  <p style="margin:14px 8px;font-size:.85rem"><a href="./">← Về dashboard Ban Xây dựng Đảng</a><br><a href="kpi-quy-iv-2026.html">Dashboard KPI Quý IV/2026</a></p>
+</aside>
+
+<main class="main">
+
+  <div class="hero">
+    <h1>Tiến độ đăng ký công việc trên Hệ thống KPI — Quý I/2027</h1>
+    <p>Phường Tân Phú · Kỳ (Chính thức) Đánh giá Quý I/2027 đang ở giai đoạn đăng ký nhiệm vụ, chưa tới khâu nộp/chốt. Trang này chỉ hiển thị <b>số tổng quan</b> toàn phường; nội dung chi tiết — đơn vị cần đôn đốc, Ban Xây dựng Đảng, đối chiếu số liệu, đề xuất — nằm ở <b>Phụ lục chi tiết</b> ở cuối trang: bấm vào từng mục mới mở ra xem. Số lấy trực tiếp trên iCPV, chỉ đọc.</p>
+    <div class="hero-meta">
+      <span class="chip solid">📅 Số liệu cập nhật 24/12/2026 14:20</span>
+      <span class="chip">65 đơn vị · 673 cán bộ</span>
+      <span class="chip">436 cán bộ chưa có nhiệm vụ · Đã chốt xếp loại 0/673 · Quá hạn 0</span>
+    </div>
+  </div>
+
+  <div class="controls" role="search">
+    <label class="search">🔎 <input id="q" type="search" placeholder="Tìm đơn vị… (vd: Trạm Y tế, Kinh tế, Văn phòng)" aria-label="Tìm kiếm đơn vị"></label>
+    <button class="toggle" id="alertOnly" aria-pressed="false">⚠ Chỉ xem mục cần lưu ý</button>
+  </div>
+  <p class="result-line" id="resultLine"></p>
+
+  <section class="group" id="sec-tong-quan" data-group="tong-quan">
+    <div class="sec-head"><h2>I. Tổng quan toàn phường</h2><span class="sec-sum">65 đơn vị · 673 cán bộ · kỳ (Chính thức) Đánh giá Quý I/2027 · Số liệu cập nhật 24/12/2026 14:20</span></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Cán bộ đã có nhiệm vụ</div><div class="k-value">35,2<small>%</small></div><div class="k-sub">237 / 673 cán bộ theo cảnh báo iCPV 14:20 — còn <b>436</b> cán bộ chưa có nhiệm vụ trong kỳ. File xuất 12:10 đếm 230 cán bộ có nhiệm vụ, 443 chưa có — lệch cách đếm, xem mục Đối chiếu</div><div class="bar amber"><i style="width:35.2%"></i></div></div>
+      <div class="kpi"><div class="k-label">Chưa có nhiệm vụ trong kỳ</div><div class="k-value">436</div><div class="k-sub">Cảnh báo iCPV 14:20 — giảm <b>2</b> so với 438 lúc 12:10 cùng ngày. Tập trung ở Trạm Y tế, các tổ chuyên môn trường học, Phòng KTHTĐT, Văn phòng HĐND-UBND, Phòng VHXH</div></div>
+      <div class="kpi"><div class="k-label">Tổng số nhiệm vụ đã đăng ký</div><div class="k-value">2.554</div><div class="k-sub">Theo file xuất iCPV 12:10: Đang thực hiện <b>2.378</b> · Chờ lãnh đạo duyệt <b>96</b> · Chưa xác nhận <b>69</b> · Đã đánh giá <b>6</b> · Chờ đánh giá <b>4</b> · Bị từ chối <b>1</b></div></div>
+      <div class="kpi"><div class="k-label">Nhiệm vụ theo trang Báo cáo sử dụng phần mềm</div><div class="k-value">2.416</div><div class="k-sub">Số 14:20: giao xuống <b>801</b> + tự đăng ký đã được duyệt <b>1.615</b>; phê duyệt lãnh đạo <b>1.266</b>, phê duyệt tự động <b>349</b> — khác định nghĩa với 2.554 dòng file xuất, không so trực tiếp</div></div>
+      <div class="kpi"><div class="k-label">Xếp loại Quý I/2027</div><div class="k-value">0 <small>/ 673 — chưa chốt</small></div><div class="k-sub">Đầu kỳ, chưa tới khâu nộp/chốt: 673 chưa nộp, quá hạn <b>0</b>. Điểm KPI trung bình Quý IV/2026: <b>93,66/100</b></div><div class="bar amber"><i style="width:0%"></i></div></div>
+      <div class="kpi"><div class="k-label">Cảnh báo quản lý</div><div class="k-value">5 <small>CBQL chưa duyệt</small></div><div class="k-sub"><b>5</b> CBQL còn nhiệm vụ chưa duyệt · <b>3</b> CBQL còn nhiệm vụ chưa đánh giá · <b>0</b> cán bộ có nhiệm vụ đang quá hạn (cảnh báo iCPV 14:20)</div></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Tổng hợp theo mục — bấm vào từng mục để mở chi tiết ở Phụ lục</h3>
+      <div class="block-rows">
+        <button class="block-row" data-goto="don-doc"><span class="b-name">Đơn vị cần đôn đốc đăng ký</span><span class="b-flag amber">436 chưa có NV</span><span class="b-nums">Trạm Y tế 29/29</span></button>
+        <button class="block-row" data-goto="ban-xdd"><span class="b-name">Ban Xây dựng Đảng</span><span class="b-flag green">5/5 có NV</span><span class="b-nums">5 đ/c · 5 NV</span></button>
+        <button class="block-row" data-goto="doi-chieu"><span class="b-name">Đối chiếu số liệu</span><span class="b-flag amber">Lệch cách đếm</span><span class="b-nums">436 / 438 / 443</span></button>
+        <button class="block-row" data-goto="de-xuat"><span class="b-name">Đề xuất, kiến nghị</span><span class="b-nums">3 kiến nghị</span></button>
+      </div>
+      <h3 style="margin-top:16px">🔄 Biến động 12:10 → 14:20 ngày 24/12/2026</h3>
+      <ol>
+        <li><b>Cán bộ chưa có nhiệm vụ giảm từ 438 xuống 436</b> (cảnh báo iCPV); CBQL còn nhiệm vụ chưa duyệt giảm từ 6 xuống 5.</li>
+        <li><b>Không đổi:</b> 673 cán bộ / 65 đơn vị; đã chốt xếp loại 0; chưa nộp 673; quá hạn 0; đã đánh giá 6; chờ đánh giá 4; Ban Xây dựng Đảng 5 cán bộ, mỗi người 1 nhiệm vụ, Chưa nộp.</li>
+        <li><b>Điểm KPI trung bình các kỳ trước:</b> Quý I/2026 90,89 · Quý II/2026 90,44 · Quý III/2026 92,23 · Quý IV/2026 93,66. Quý I/2027 chưa có điểm.</li>
+      </ol>
+      <p>Ghi chú phạm vi tính: số tổng quan lấy trực tiếp trên iCPV kỳ (Chính thức) Đánh giá Quý I/2027, phạm vi Tất cả đơn vị/chức vụ, chỉ đọc. Chi tiết theo từng đơn vị/từng đồng chí của kỳ này chưa có bản xuất đầy đủ trong hồ sơ — phụ lục chỉ ghi phần đã kiểm chứng, không suy diễn phần còn lại.</p>
+    </div>
+  </section>
+
+  <div class="panel" style="margin-top:14px">
+    <h2>Phụ lục chi tiết</h2>
+    <p>Toàn bộ nội dung chi tiết nằm tại đây và <b>đóng sẵn</b> để trang gọn: bấm nút <b>“Mở chi tiết”</b> ở từng mục mới xem được bảng và nội dung đầy đủ của mục đó.</p>
+  </div>
+
+  <section class="group" id="sec-don-doc" data-group="don-doc">
+    <div class="sec-head"><h2>II. Đơn vị cần đôn đốc đăng ký nhiệm vụ</h2><span class="sec-sum">436 cán bộ chưa có nhiệm vụ (14:20) · chi tiết đơn vị theo file xuất 12:10</span></div>
+    <p>Đơn vị chưa có nhiệm vụ nhiều nhất theo file xuất iCPV 12:10 ngày 24/12/2026:</p>
+    <div class="block-rows">
+      <div class="block-row"><span class="b-name">Trạm Y tế phường</span><span class="b-flag amber">Toàn bộ chưa có</span><span class="b-nums">29/29</span></div>
+      <div class="block-row"><span class="b-name">Các tổ chuyên môn trường học (HVCh)</span><span class="b-flag amber">Toàn bộ chưa có</span><span class="b-nums">15–27/tổ</span></div>
+      <div class="block-row"><span class="b-name">Phòng Kinh tế, Hạ tầng và Đô thị</span><span class="b-nums">24/26</span></div>
+      <div class="block-row"><span class="b-name">Văn phòng HĐND và UBND</span><span class="b-nums">17/18</span></div>
+      <div class="block-row"><span class="b-name">Phòng Văn hóa – Xã hội</span><span class="b-nums">13/15</span></div>
+    </div>
+    <p>Ngoài đăng ký mới, còn <b>96 nhiệm vụ chờ lãnh đạo duyệt</b> và <b>69 nhiệm vụ chưa xác nhận</b> (file xuất 12:10); cảnh báo 14:20 ghi 5 CBQL còn nhiệm vụ chưa duyệt, 3 CBQL còn nhiệm vụ chưa đánh giá.</p>
+  </section>
+
+  <section class="group" id="sec-ban-xdd" data-group="ban-xdd">
+    <div class="sec-head"><h2>III. Ban Xây dựng Đảng</h2><span class="sec-sum">5 cán bộ · mỗi người 1 nhiệm vụ · đều Chưa nộp</span></div>
+    <p>Ban Xây dựng Đảng Đảng ủy phường Tân Phú: <b>5 cán bộ, mỗi người 1 nhiệm vụ</b> đã đăng ký kỳ Quý I/2027, trạng thái đánh giá đều <b>Chưa nộp</b> — đúng tiến độ đầu kỳ, chưa tới khâu nộp/chốt. Danh sách tên từng đồng chí đang đối chiếu lại giữa hai lượt đọc iCPV trong ngày 24/12 nên trang này chỉ ghi số tổng, chưa ghi tên.</p>
+  </section>
+
+  <section class="group" id="sec-doi-chieu" data-group="doi-chieu">
+    <div class="sec-head"><h2>IV. Đối chiếu số liệu — hai cách đếm của hệ thống</h2><span class="sec-sum">436 / 438 / 443 chưa có nhiệm vụ · 2.554 / 2.416 tổng nhiệm vụ</span></div>
+    <h3>📌 Cán bộ chưa có nhiệm vụ: 436, 438 hay 443?</h3>
+    <p>Cảnh báo trên trang iCPV ghi <b>438</b> lúc 12:10 và <b>436</b> lúc 14:20 ngày 24/12/2026. File xuất danh sách cùng lúc 12:10 đếm <b>443</b> cán bộ có tổng số nhiệm vụ = 0 (230 cán bộ có nhiệm vụ). Lệch 5–7 người giữa hai cách đếm của hệ thống — ghi nhận chênh lệch, chưa kết luận số nào chuẩn.</p>
+    <h3>📌 Tổng nhiệm vụ: 2.554 hay 2.416?</h3>
+    <p>File xuất 12:10 có <b>2.554</b> dòng nhiệm vụ. Trang Báo cáo sử dụng phần mềm 14:20 hiện tổng <b>2.416</b> theo định nghĩa ghi rõ trên trang: nhiệm vụ giao xuống 801 + nhiệm vụ tự đăng ký đã được duyệt 1.615. Hai số khác định nghĩa, không kết luận tổng nhiệm vụ đã giảm.</p>
+  </section>
+
+  <section class="group" id="sec-de-xuat" data-group="de-xuat">
+    <div class="sec-head"><h2>V. Đề xuất, kiến nghị</h2><span class="sec-sum">3 kiến nghị · kỳ Quý I/2027 đang ở giai đoạn đăng ký</span></div>
+    <ol>
+      <li>Đôn đốc các đơn vị chưa có nhiệm vụ hoàn thành đăng ký KPI Quý I/2027, trước hết Trạm Y tế, các tổ chuyên môn trường học, Phòng KTHTĐT, Văn phòng HĐND-UBND, Phòng VHXH.</li>
+      <li>Lãnh đạo duyệt 96 nhiệm vụ chờ duyệt, xác nhận 69 nhiệm vụ chưa xác nhận (số 12:10); xử lý cảnh báo 5 CBQL chưa duyệt, 3 CBQL chưa đánh giá.</li>
+      <li>Cập nhật lại trang này sau khi đăng ký xong để đo tỷ lệ có nhiệm vụ theo từng đơn vị, theo đúng form Dashboard KPI Quý IV/2026.</li>
+    </ol>
+  </section>
+
+</main>
 </div>
-<p>Nhiệm vụ (file xuất 12:10): Đang thực hiện 2.378 · Chờ lãnh đạo duyệt 96 · Chưa xác nhận 69 · Đã đánh giá 6 · Chờ đánh giá 4 · Bị từ chối 1. Trang Báo cáo sử dụng phần mềm 14:20: tổng nhiệm vụ 2.416 (giao xuống 801 + tự đăng ký đã được duyệt 1.615; phê duyệt lãnh đạo 1.266, phê duyệt tự động 349; đã đánh giá 6, chờ lãnh đạo đánh giá 4) — khác định nghĩa với 2.554 dòng file xuất, không so trực tiếp.</p>
-<p>Cảnh báo iCPV 14:20: 436 cán bộ chưa có nhiệm vụ trong kỳ; 5 CBQL còn nhiệm vụ chưa duyệt; 3 CBQL còn nhiệm vụ chưa đánh giá; quá hạn 0.</p>
-<p>Ban Xây dựng Đảng: 5 cán bộ, mỗi người 1 nhiệm vụ, đều Chưa nộp (đầu kỳ, chưa tới khâu nộp/chốt).</p>
-<p>Điểm KPI trung bình kỳ trước: Q4/2026 93,66 · Q3/2026 92,23 · Q2/2026 90,44 · Q1/2026 90,89. Q1/2027 chưa có điểm.</p>
-</section>
+<script>
+(function(){
+  // ===== Phụ lục chi tiết: đóng mặc định, bấm mới mở =====
+  var DETAIL = ['don-doc','ban-xdd','doi-chieu','de-xuat'];
+  var secs = [];
+  DETAIL.forEach(function(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(!sec) return;
+    sec.classList.add('appendix','collapsed');
+    var head = sec.querySelector('.sec-head');
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+    var node = head.nextSibling;
+    var nodes = [];
+    while(node){ nodes.push(node); node = node.nextSibling; }
+    nodes.forEach(function(n){ body.appendChild(n); });
+    sec.appendChild(body);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-toggle';
+    btn.setAttribute('aria-expanded','false');
+    btn.textContent = '▸ Mở chi tiết';
+    btn.addEventListener('click', function(){ setOpen(sec, sec.classList.contains('collapsed')); });
+    head.appendChild(btn);
+    sec._toggle = btn;
+    secs.push(sec);
+  });
+  function setOpen(sec, open){
+    sec.classList.toggle('collapsed', !open);
+    if(sec._toggle){
+      sec._toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sec._toggle.textContent = open ? '▾ Thu gọn' : '▸ Mở chi tiết';
+    }
+  }
+  function openGroup(g){
+    var sec = document.querySelector('section.group[data-group="'+g+'"]');
+    if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+  }
+  // Mở đúng mục trước khi cơ chế lọc/cuộn của trang chạy (bắt sự kiện ở pha capture)
+  document.addEventListener('click', function(e){
+    var nav = e.target.closest ? e.target.closest('.nav-item[data-filter], [data-goto]') : null;
+    if(nav){
+      var g = nav.getAttribute('data-filter') || nav.getAttribute('data-goto');
+      if(g && g !== 'all' && g !== 'tong-quan') openGroup(g);
+      return;
+    }
+    var unitBtn = e.target.closest ? e.target.closest('[data-unit]') : null;
+    if(unitBtn){
+      var el = document.getElementById(unitBtn.getAttribute('data-unit'));
+      var sec = el ? el.closest('section.group') : null;
+      if(sec && sec.classList.contains('appendix')) setOpen(sec, true);
+    }
+  }, true);
+  // Tìm kiếm: tự mở các mục phụ lục để thấy kết quả; ô “chỉ xem lưu ý” mở mục Lưu ý tổng hợp
+  var q = document.getElementById('q');
+  if(q){ q.addEventListener('input', function(){ if(q.value.trim()){ secs.forEach(function(s){ setOpen(s, true); }); } }); }
+  var alertBtn = document.getElementById('alertOnly');
+  if(alertBtn){ alertBtn.addEventListener('click', function(){ if(alertBtn.getAttribute('aria-pressed') === 'true') openGroup('bao-dong'); }); }
+  var openAll = document.getElementById('openAllAppx');
+  var closeAll = document.getElementById('closeAllAppx');
+  if(openAll){ openAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, true); }); }); }
+  if(closeAll){ closeAll.addEventListener('click', function(){ secs.forEach(function(s){ setOpen(s, false); }); document.getElementById('phu-luc').scrollIntoView({behavior:'smooth', block:'start'}); }); }
+})();
+</script>
 </body>
 </html>
